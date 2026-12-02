@@ -1,0 +1,28 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Секреты (на будущее, если появится серверная функция)
+.env
+.env.*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Личный рабочий журнал (не путать с AI_WORKLOG.md — он коммитится)
+/WORKLOG.md
+
+# Референсы для визуала (чужие работы, не публикуем)
+/refs/
+
+# Материалы для отправки (скриншоты, видео)
+/Скриншоты/
