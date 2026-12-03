@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Header } from './components/Header'
 import { PRODUCTS } from './data/products'
 import { useRoute } from './hooks/useRoute'
-import { AboutPage } from './pages/AboutPage'
 import { PrinterPage } from './pages/PrinterPage'
 import { StubPage } from './pages/StubPage'
 import { MODE_ORDER } from './types'
@@ -57,7 +56,6 @@ function App() {
             onGoBack={goBack}
           />
         )}
-        {route === 'about' && <AboutPage />}
         {route === 'workflow' && <StubPage title="AI Workflow" />}
         {route === 'stack' && <StubPage title="Стек" />}
       </main>

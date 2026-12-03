@@ -5,7 +5,6 @@ import './Header.css'
 
 const LINKS: { route: Route; label: string }[] = [
   { route: 'printer', label: 'Принтер' },
-  { route: 'about', label: 'Описание' },
   { route: 'workflow', label: 'AI Workflow' },
   { route: 'stack', label: 'Стек' },
 ]
@@ -26,9 +25,6 @@ export function Header({ route }: { route: Route }) {
             </li>
           ))}
         </ul>
-        <a className="header__cta" href="https://t.me/toshtora" target="_blank" rel="noreferrer">
-          Написать в Telegram
-        </a>
       </nav>
     </header>
   )

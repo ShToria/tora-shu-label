@@ -11,7 +11,7 @@
   gap: var(--space-3);
   max-width: 1040px;
   margin: 0 auto;
-  padding: 8px 8px 8px 20px;
+  padding: 6px 6px 6px 20px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -57,41 +57,9 @@
   color: var(--color-on-button);
 }
 
-.header__cta {
-  padding: 11px 20px;
-  border-radius: var(--radius-pill);
-  background: var(--color-button);
-  color: var(--color-on-button);
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: transform 0.15s;
-}
-
-.header__cta:hover {
-  transform: translateY(-1px);
-}
-
 .header a:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
-}
-
-/* Планшет: ссылки переезжают на вторую строку под шапкой */
-@media (max-width: 900px) {
-  .header__bar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    border-radius: 28px;
-  }
-
-  .header__links {
-    order: 3;
-    justify-content: space-between;
-    width: 100%;
-    margin: 0;
-  }
 }
 
 @media (max-width: 760px) {
@@ -102,21 +70,20 @@
 
   .header__bar {
     gap: 8px;
-    padding: 8px 8px 6px 16px;
+    padding: 6px 6px 6px 14px;
   }
 
   .header__logo-mark {
-    height: 36px;
+    height: 34px;
+  }
+
+  .header__links {
+    gap: 2px;
   }
 
   .header__links a {
-    padding: 7px 9px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .header__cta {
-    padding: 10px 14px;
+    padding: 8px 11px;
     font-size: 14px;
+    white-space: nowrap;
   }
 }

@@ -80,20 +80,23 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                       </p>
                     </div>
                   </div>
-                  <ul className="warn__list">
-                    {warning.map((key) => (
-                      <li key={key}>
-                        <p className="warn__item-title">{WARNINGS[key].title}</p>
-                        <p className="warn__line warn__line--no">
-                          <b>Не делай так:</b> {WARNINGS[key].dont}
-                        </p>
-                        <p className="warn__line warn__line--yes">
-                          <b>Делай так:</b> {WARNINGS[key].doThis}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="warn__outro">{WARNING_OUTRO}</p>
+                  {/* Список прокручивается внутри экрана, шапка и кнопки остаются на месте */}
+                  <div className="warn__scroll" tabIndex={0} aria-label="Что доработать">
+                    <ul className="warn__list">
+                      {warning.map((key) => (
+                        <li key={key}>
+                          <p className="warn__item-title">{WARNINGS[key].title}</p>
+                          <p className="warn__line warn__line--no">
+                            <b>Не делай так:</b> {WARNINGS[key].dont}
+                          </p>
+                          <p className="warn__line warn__line--yes">
+                            <b>Делай так:</b> {WARNINGS[key].doThis}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="warn__outro">{WARNING_OUTRO}</p>
+                  </div>
                   <div className="warn__actions">
                     <button type="button" className="warn__btn" onClick={onPrintAnyway}>
                       Всё равно печатать
