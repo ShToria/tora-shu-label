@@ -1,0 +1,213 @@
+/* Текстовые страницы: AI Workflow и Стек */
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 64px;
+}
+
+.doc__lead {
+  margin: var(--space-3) 0 0;
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.doc__section {
+  margin-top: 72px;
+}
+
+.doc__section h2 {
+  margin: 0 0 var(--space-3);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.doc__text,
+.doc__list li,
+.doc__rows dd,
+.doc__stack span {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.doc__text {
+  margin: 0;
+}
+
+.doc__note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.doc__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.doc__list li::marker {
+  color: var(--color-accent);
+}
+
+/* Строки «название — пояснение» */
+.doc__rows,
+.doc__stack {
+  margin: 0;
+}
+
+.doc__rows > div,
+.doc__stack > div {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 8px var(--space-3);
+  padding: 14px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.doc__rows dt,
+.doc__stack dt {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.doc__rows dd,
+.doc__stack dd {
+  margin: 0;
+}
+
+.doc__stack dd {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc__stack b {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.doc__stack {
+  margin-top: var(--space-4);
+}
+
+/* Этапы: настоящая последовательность, поэтому нумерация */
+.doc__stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+
+.doc__stages li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 17px;
+  counter-increment: stage;
+}
+
+.doc__stages li::before {
+  content: counter(stage);
+  font-weight: 800;
+}
+
+.doc__stages time {
+  color: var(--color-muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Промпты */
+.doc__quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.doc__quotes blockquote {
+  margin: 0;
+  padding: 18px 20px;
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0;
+  background: var(--color-surface);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* Ошибки AI и исправления */
+.doc__pairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc__pairs li {
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.doc__wrong,
+.doc__fix {
+  position: relative;
+  margin: 0;
+  padding-left: 28px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.doc__fix {
+  margin-top: 6px;
+  color: var(--color-muted);
+}
+
+.doc__wrong::before,
+.doc__fix::before {
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+
+.doc__wrong::before {
+  content: '✕';
+}
+
+.doc__fix::before {
+  content: '✓';
+  color: var(--color-accent);
+}
+
+@media (max-width: 760px) {
+  .doc {
+    padding-top: 40px;
+  }
+
+  .doc__section {
+    margin-top: var(--space-4);
+  }
+
+  .doc__section h2 {
+    font-size: 24px;
+  }
+
+  .doc__rows > div,
+  .doc__stack > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .doc__stages li {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .doc__stages time {
+    grid-column: 2;
+    white-space: normal;
+  }
+}

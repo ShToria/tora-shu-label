@@ -77,19 +77,6 @@
   outline-offset: 2px;
 }
 
-/* Текстовые страницы */
-.page-text {
-  max-width: 720px;
-  margin: 0 auto;
-  padding-top: 64px;
-}
-
-.page-text__lead {
-  margin: var(--space-3) 0 0;
-  font-size: 19px;
-  line-height: 1.55;
-}
-
 .footer {
   width: 100%;
   max-width: 1140px;
@@ -104,13 +91,9 @@
     padding: 0 var(--space-2);
   }
 
-  .page-printer,
-  .page-text {
-    padding-top: 40px;
-  }
-
   .page-printer {
     gap: var(--space-3);
+    padding-top: 40px;
   }
 
   .footer {

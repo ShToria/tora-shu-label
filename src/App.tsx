@@ -3,7 +3,8 @@ import { Header } from './components/Header'
 import { PRODUCTS } from './data/products'
 import { useRoute } from './hooks/useRoute'
 import { PrinterPage } from './pages/PrinterPage'
-import { StubPage } from './pages/StubPage'
+import { StackPage } from './pages/StackPage'
+import { WorkflowPage } from './pages/WorkflowPage'
 import { MODE_ORDER } from './types'
 import type { ModeKey, Modes, PrintJob } from './types'
 import './App.css'
@@ -56,8 +57,8 @@ function App() {
             onGoBack={goBack}
           />
         )}
-        {route === 'workflow' && <StubPage title="AI Workflow" />}
-        {route === 'stack' && <StubPage title="Стек" />}
+        {route === 'workflow' && <WorkflowPage />}
+        {route === 'stack' && <StackPage />}
       </main>
 
       <footer className="footer">© 2026 Viktoria Shu · GitHub ShToria</footer>

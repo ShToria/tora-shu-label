@@ -3,6 +3,9 @@
   width: 100%;
   height: auto;
   font-family: var(--font-sans);
+  /* Текст этикетки — часть картинки, выделять его мышью не нужно */
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* «Было»: тёмная, тесная, всё в одну кучу */

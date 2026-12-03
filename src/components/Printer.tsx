@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { WARNINGS, WARNING_OUTRO } from '../data/warnings'
+import { WARNINGS } from '../data/warnings'
 import type { ModeKey, Modes, PrintJob, Product } from '../types'
 import { RoundLabel } from './RoundLabel'
 import './Printer.css'
@@ -19,7 +19,7 @@ interface Props {
 /** Порядок как в реальной работе: данные → дизайн → автоматизация */
 const CONTROLS: { key: ModeKey; title: string; caption: string }[] = [
   { key: 'data', title: 'Данные', caption: 'порядок в карточке: название, категория, характеристики' },
-  { key: 'design', title: 'Дизайн', caption: 'читаемо и готово к печати' },
+  { key: 'design', title: 'Дизайн', caption: 'визуально понятно, приятно, хорошо читаемо и готово к печати' },
   { key: 'auto', title: 'Автоматизация', caption: 'серия и тираж считаются автоматически по актуальным продажам и заданным формулам' },
 ]
 
@@ -95,7 +95,6 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                         </li>
                       ))}
                     </ul>
-                    <p className="warn__outro">{WARNING_OUTRO}</p>
                   </div>
                   <div className="warn__actions">
                     <button type="button" className="warn__btn" onClick={onPrintAnyway}>
@@ -156,14 +155,12 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
               <button
                 type="button"
                 className="printer__btn printer__btn--print"
-                aria-describedby="cap-print"
                 onClick={onPrint}
               >
                 <span className="sr-only">Печать</span>
               </button>
-              <p className="printer__caption">
-                <b aria-hidden="true">Печать</b>
-                <span id="cap-print">напечатать то, что получилось</span>
+              <p className="printer__caption" aria-hidden="true">
+                <b>Печать</b>
               </p>
             </div>
           </div>

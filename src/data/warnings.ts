@@ -2,7 +2,7 @@ import type { ModeKey } from '../types'
 
 /**
  * Тексты предупреждения перед печатью, если включены не все кнопки.
- * Голос Виктории: «так не делай / а вот так делай», в конце «моё дело предложить и предупредить».
+ * Голос Виктории: «так не делай / а вот так делай».
  */
 export const WARNINGS: Record<ModeKey, { title: string; dont: string; doThis: string }> = {
   data: {
@@ -21,5 +21,3 @@ export const WARNINGS: Record<ModeKey, { title: string; dont: string; doThis: st
     doThis: 'отдать рутину скрипту: данные из API сами ложатся в таблицу за минуты. Человек занимается решениями, а не копипастом.',
   },
 }
-
-export const WARNING_OUTRO = 'Моё дело — предложить и предупредить.'

@@ -47,6 +47,7 @@
   --printer-led-off: #cfc6a8;
   --printer-led-on: var(--gold-deep);
   --printer-print: var(--coffee);
+  --printer-print-shadow: #120a04; /* темнее кнопки в обеих темах, иначе тень сливается с ней */
   --printer-slot: var(--coffee);
 
   /* Бумага ленты и этикеток — всегда светлая, как настоящая */

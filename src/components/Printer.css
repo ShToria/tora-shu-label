@@ -46,8 +46,9 @@
 /* Статус галочками */
 .printer__chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
+  flex-wrap: nowrap;
+  justify-content: space-between; /* крайние к краям, «Дизайн» посередине между ними */
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -60,6 +61,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 .printer__chips li.is-on {
@@ -129,6 +131,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   min-height: 0;
   gap: 4px;
   color: var(--coffee);
@@ -136,10 +139,20 @@
   font-weight: 600;
 }
 
+/* Верхний ряд прижат вниз, нижний вверх: этикетки стоят плотной группой без дыр между рядами */
+.printer__series li:nth-child(-n + 2) {
+  justify-content: flex-end;
+}
+
+.printer__series li:nth-child(n + 3) {
+  justify-content: flex-start;
+}
+
 .printer__series .round-label {
-  flex: 1 1 0;
   width: 100%;
-  min-height: 0;
+  height: auto;
+  max-height: calc(100% - 22px); /* место под «48 шт» */
+  aspect-ratio: 1;
 }
 
 /* Кнопки */
@@ -147,7 +160,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 22px;
+  gap: 32px;
 }
 
 .printer__ctrl {
@@ -197,13 +210,13 @@
 .printer__btn--print {
   width: calc(var(--key) + 8px);
   height: calc(var(--key) + 8px);
-  border-color: var(--printer-bezel);
+  border-color: var(--printer-print-shadow);
   background: var(--printer-print);
-  box-shadow: 0 4px 0 var(--printer-bezel);
+  box-shadow: 0 4px 0 var(--printer-print-shadow);
 }
 
 .printer__btn--print:active {
-  box-shadow: 0 1px 0 var(--printer-bezel);
+  box-shadow: 0 1px 0 var(--printer-print-shadow);
 }
 
 /* Подписи справа от корпуса (десктоп) */
@@ -211,7 +224,7 @@
   position: absolute;
   top: 50%;
   left: calc(100% + var(--pad) + 22px);
-  width: 210px;
+  width: 250px;
   margin: 0;
   transform: translateY(-50%);
   font-size: 14px;
@@ -425,13 +438,6 @@
   color: var(--mark-yes);
 }
 
-.warn__outro {
-  margin: 12px 0 0;
-  color: var(--label-ink);
-  font-size: 15px;
-  font-weight: 800;
-}
-
 .warn__actions {
   display: flex;
   flex-wrap: wrap;
@@ -461,7 +467,7 @@
 }
 
 /* Подписям справа нужно место: на узких экранах кнопки встают рядом под экраном */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .printer {
     --key: 50px;
   }
@@ -505,21 +511,19 @@
     border-radius: 30px 30px 8px 8px;
   }
 
-  .printer {
-    --display-h: 460px;
+  /* Пропорции экрана постоянные, высота считается от ширины телефона */
+  .printer__display {
+    height: auto;
+    aspect-ratio: 0.75;
   }
 
-  /* Три опции на экране всегда в одну строку */
   .printer__chips {
-    flex-wrap: nowrap;
-    justify-content: space-between;
     gap: 6px;
     font-size: 12px;
   }
 
   .printer__chips li {
     gap: 4px;
-    white-space: nowrap;
   }
 
   .printer__chip-icon {
