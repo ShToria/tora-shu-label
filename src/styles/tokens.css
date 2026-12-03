@@ -68,8 +68,8 @@
   --cat-red: #9a4426;
   --cat-coffee: var(--coffee);
 
-  /* Предупреждение */
-  --warning-bg: var(--gold);
+  /* Предупреждение: жёлтый chinese yellow из прошлой палитры */
+  --warning-bg: #ffb701;
   --warning-ink: var(--coffee);
   --mark-no: #9a4426;
   --mark-yes: var(--gold-deep);

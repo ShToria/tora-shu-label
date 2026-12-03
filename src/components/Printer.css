@@ -509,6 +509,24 @@
     --display-h: 460px;
   }
 
+  /* Три опции на экране всегда в одну строку */
+  .printer__chips {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .printer__chips li {
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .printer__chip-icon {
+    width: 14px;
+    height: 14px;
+  }
+
   /* Компактный варнинг, чтобы списку оставалось место для прокрутки */
   .warn__head {
     gap: 10px;
