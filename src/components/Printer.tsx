@@ -20,7 +20,7 @@ interface Props {
 const CONTROLS: { key: ModeKey; title: string; caption: string }[] = [
   { key: 'data', title: 'Данные', caption: 'порядок в карточке: название, категория, характеристики' },
   { key: 'design', title: 'Дизайн', caption: 'визуально понятно, приятно, хорошо читаемо и готово к печати' },
-  { key: 'auto', title: 'Автоматизация', caption: 'серия и тираж считаются автоматически по актуальным продажам и заданным формулам' },
+  { key: 'auto', title: 'Автоматизация', caption: 'поставка и тираж на печать считаются автоматически' },
 ]
 
 function CheckIcon({ on }: { on: boolean }) {

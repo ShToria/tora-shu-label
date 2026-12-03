@@ -5,8 +5,9 @@
   --coffee: #2b190c;
   --sophia: #f5edd4;
   --gold: #979627;
-  --gold-deep: #6f6e1b;
-  --gold-shade: #858420;
+  /* Оттенки корпуса — из принтер-01.svg Виктории */
+  --gold-deep: #717021;
+  --gold-shade: #868522;
 
   color-scheme: light;
 
@@ -42,7 +43,7 @@
   --printer-shade: var(--gold-shade);
   --printer-edge: var(--gold-deep);
   --printer-screen: #fbf7ea;
-  --printer-bezel: var(--coffee);
+  --printer-bezel: #2a1b11;
   --printer-key: var(--sophia);
   --printer-led-off: #cfc6a8;
   --printer-led-on: var(--gold-deep);

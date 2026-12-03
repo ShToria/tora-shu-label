@@ -1,7 +1,8 @@
 .printer {
   --pad: 22px;
   --device-w: 540px;
-  --base-h: 64px;
+  --base-h: 92px;
+  --body-r: 64px; /* большие скругления корпуса, как в рисунке */
   --key: 56px;
   --display-h: 400px; /* экран фиксированной высоты: принтер не меняет размер от содержимого */
   display: flex;
@@ -14,22 +15,51 @@
   width: min(100%, var(--device-w));
 }
 
+/* Корпус: без обводки, тёмный край мягко переходит в светлую середину (растушёвка) */
+.printer__top,
+.printer__base {
+  background: var(--printer-body);
+  box-shadow:
+    inset 0 0 0 3px var(--gold-deep),
+    inset 0 0 18px 10px var(--gold-shade),
+    inset 0 0 6px 6px var(--gold-deep);
+}
+
 /* Верхний блок: экран и кнопки */
 .printer__top {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--pad);
-  padding: var(--pad);
-  background: var(--printer-body);
-  border: 2px solid var(--printer-edge);
-  border-bottom-width: 4px;
-  border-radius: 40px 40px 10px 10px;
+  gap: calc(var(--pad) + 8px);
+  padding: calc(var(--pad) + 14px) calc(var(--pad) + 8px) calc(var(--pad) + 14px) calc(var(--pad) + 10px);
+  border-radius: var(--body-r) var(--body-r) 0 0;
+}
+
+/* «Ушки» по бокам у стыка корпуса */
+.printer__top::before,
+.printer__top::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 9px;
+  height: 64px;
+  background: var(--gold-deep);
+}
+
+.printer__top::before {
+  left: -8px;
+  border-radius: 8px 0 0 8px;
+}
+
+.printer__top::after {
+  right: -8px;
+  border-radius: 0 8px 8px 0;
 }
 
 .printer__screen {
-  padding: 10px;
+  padding: 7px;
   background: var(--printer-bezel);
-  border-radius: 24px;
+  border-radius: 40px;
 }
 
 .printer__display {
@@ -38,9 +68,9 @@
   gap: 12px;
   height: var(--display-h);
   overflow: hidden;
-  padding: 14px;
+  padding: 18px 20px;
   background: var(--printer-screen);
-  border-radius: 16px;
+  border-radius: 34px;
 }
 
 /* Статус галочками */
@@ -160,7 +190,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 32px;
+  gap: 22px;
 }
 
 .printer__ctrl {
@@ -208,8 +238,8 @@
 }
 
 .printer__btn--print {
-  width: calc(var(--key) + 8px);
-  height: calc(var(--key) + 8px);
+  width: calc(var(--key) + 14px);
+  height: calc(var(--key) + 14px);
   border-color: var(--printer-print-shadow);
   background: var(--printer-print);
   box-shadow: 0 4px 0 var(--printer-print-shadow);
@@ -223,7 +253,7 @@
 .printer__caption {
   position: absolute;
   top: 50%;
-  left: calc(100% + var(--pad) + 22px);
+  left: calc(100% + var(--pad) + 36px);
   width: 250px;
   margin: 0;
   transform: translateY(-50%);
@@ -241,20 +271,18 @@
 .printer__base {
   position: relative;
   height: var(--base-h);
-  background: var(--printer-shade);
-  border: 2px solid var(--printer-edge);
-  border-top: 0;
-  border-radius: 0 0 32px 32px;
+  border-top: 2px solid var(--printer-bezel); /* линия стыка */
+  border-radius: 0 0 var(--body-r) var(--body-r);
 }
 
+/* Отрывная зубчатая кромка над стыком */
 .printer__slot {
   position: absolute;
-  top: 0;
-  left: 18%;
-  right: 18%;
-  height: 6px;
-  border-radius: 0 0 4px 4px;
-  background: var(--printer-slot);
+  bottom: 100%;
+  left: 9%;
+  right: 9%;
+  height: 7px;
+  background: conic-gradient(from 135deg at 50% 0, var(--printer-slot) 90deg, transparent 0) 0 0 / 9px 100% repeat-x;
 }
 
 /* Лента: контейнер обрезает всё выше щели, бумага выезжает вниз поверх корпуса */
@@ -503,12 +531,19 @@
 
 @media (max-width: 760px) {
   .printer {
-    --pad: 14px;
-    --base-h: 48px;
+    --pad: 12px;
+    --base-h: 60px;
+    --body-r: 40px;
   }
 
-  .printer__top {
-    border-radius: 30px 30px 8px 8px;
+  .printer__screen {
+    padding: 6px;
+    border-radius: 30px;
+  }
+
+  .printer__display {
+    padding: 16px;
+    border-radius: 24px;
   }
 
   /* Пропорции экрана постоянные, высота считается от ширины телефона */
