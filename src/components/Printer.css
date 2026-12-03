@@ -63,7 +63,7 @@
 }
 
 .printer__chips li.is-on {
-  color: var(--color-text);
+  color: var(--coffee);
 }
 
 .printer__chip-icon {
@@ -91,7 +91,10 @@
 }
 
 .printer__note {
+  overflow: hidden;
   margin: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   font-size: 13px;
   font-weight: 500;
   color: var(--label-muted);
@@ -128,7 +131,7 @@
   align-items: center;
   min-height: 0;
   gap: 4px;
-  color: var(--color-text);
+  color: var(--coffee);
   font-size: 13px;
   font-weight: 600;
 }
@@ -174,7 +177,7 @@
 }
 
 .printer__btn:focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--coffee);
   outline-offset: 3px;
 }
 
@@ -195,7 +198,7 @@
   width: calc(var(--key) + 8px);
   height: calc(var(--key) + 8px);
   border-color: var(--printer-bezel);
-  background: var(--color-button);
+  background: var(--printer-print);
   box-shadow: 0 4px 0 var(--printer-bezel);
 }
 
@@ -328,7 +331,7 @@
 }
 
 .warn__scroll:focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--printer-print);
   outline-offset: 2px;
 }
 
@@ -437,10 +440,10 @@
 
 .warn__btn {
   padding: 11px 18px;
-  border: 2px solid var(--color-button);
+  border: 2px solid var(--printer-print);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-button);
+  color: var(--printer-print);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -448,12 +451,12 @@
 }
 
 .warn__btn--main {
-  background: var(--color-button);
-  color: var(--color-on-button);
+  background: var(--printer-print);
+  color: var(--sophia);
 }
 
 .warn__btn:focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--printer-print);
   outline-offset: 2px;
 }
 

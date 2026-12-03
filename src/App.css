@@ -39,7 +39,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px 14px;
+  gap: 10px;
   margin-top: var(--space-2);
 }
 
@@ -50,14 +50,19 @@
 }
 
 .page-printer__why {
-  padding: 7px 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border: 2px solid var(--color-button);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-button);
   font: inherit;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }

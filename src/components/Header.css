@@ -53,8 +53,41 @@
 }
 
 .header__links a[aria-current='page'] {
-  background: var(--color-text);
-  color: var(--color-on-button);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--color-line);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .header a:focus-visible {
@@ -78,11 +111,16 @@
   }
 
   .header__links {
-    gap: 2px;
+    gap: 0;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   .header__links a {
-    padding: 8px 11px;
+    padding: 8px 10px;
     font-size: 14px;
     white-space: nowrap;
   }

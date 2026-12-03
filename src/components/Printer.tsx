@@ -87,10 +87,10 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                         <li key={key}>
                           <p className="warn__item-title">{WARNINGS[key].title}</p>
                           <p className="warn__line warn__line--no">
-                            <b>Не делай так:</b> {WARNINGS[key].dont}
+                            <b>Так не делай:</b> {WARNINGS[key].dont}
                           </p>
                           <p className="warn__line warn__line--yes">
-                            <b>Делай так:</b> {WARNINGS[key].doThis}
+                            <b>А вот так делай:</b> {WARNINGS[key].doThis}
                           </p>
                         </li>
                       ))}
@@ -124,8 +124,8 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                   )}
                   <p className="printer__note">
                     {modes.auto
-                      ? `${total} шт по продажам за 30 дней · расчёт ~2 мин · демо-данные`
-                      : 'Сколько печатать? Менеджер считает вручную, около полудня'}
+                      ? `Тираж ${total} шт, расчёт за ~2 минуты`
+                      : 'Тираж? Считают вручную, полдня'}
                   </p>
                 </>
               )}

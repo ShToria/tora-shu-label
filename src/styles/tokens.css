@@ -1,20 +1,30 @@
 /* Дизайн-токены: все цвета, шрифты, радиусы и отступы живут здесь.
-   Палитра Виктории: guacamole (фон), chinese yellow (акцент), carnaby tan (текст и кнопки). */
+   Палитра Виктории: coffee bean #2B190C, sophia #F5EDD4, vintage gold #979627.
+   Светлая тема — фон sophia, тёмная — фон coffee bean. Тема хранится в data-theme на <html>. */
 :root {
-  --green: #a1b539;
-  --yellow: #ffb701;
-  --brown: #5f3108;
+  --coffee: #2b190c;
+  --sophia: #f5edd4;
+  --gold: #979627;
+  --gold-deep: #6f6e1b;
+  --gold-shade: #858420;
 
-  --color-bg: var(--green);
-  --color-text: var(--brown);
-  --color-muted: #4e3a12;
-  --color-surface: rgba(255, 246, 214, 0.55);
-  --color-line: rgba(95, 49, 8, 0.2);
+  color-scheme: light;
 
-  --color-button: var(--brown);
-  --color-on-button: var(--yellow);
-  --color-accent: var(--yellow);
-  --color-focus: var(--brown);
+  --color-bg: var(--sophia);
+  --color-text: var(--coffee);
+  --color-muted: #5d4a39;
+  --color-surface: rgba(255, 252, 240, 0.72);
+  --color-line: rgba(43, 25, 12, 0.14);
+
+  /* Основная кнопка */
+  --color-button: var(--coffee);
+  --color-on-button: var(--sophia);
+  /* Акцент: активный пункт меню, индикаторы */
+  --color-accent: var(--gold);
+  --color-on-accent: var(--coffee);
+  --color-focus: var(--coffee);
+
+  --grain-alpha: 0.07;
 
   --font-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -27,39 +37,60 @@
   --space-4: 48px;
   --space-5: 96px;
 
-  /* Принтер (заглушка до финального SVG): жёлтый корпус по образцу */
-  --printer-body: var(--yellow);
-  --printer-shade: #e9a300;
-  --printer-edge: #c98c00;
-  --printer-screen: #fff8e6;
-  --printer-bezel: #3b2006;
-  --printer-key: #fff3d1;
-  --printer-led-off: #d9c79a;
-  --printer-led-on: #7d8f1f;
-  --printer-slot: #3b2006;
+  /* Принтер (заглушка до финального SVG): корпус vintage gold в обеих темах */
+  --printer-body: var(--gold);
+  --printer-shade: var(--gold-shade);
+  --printer-edge: var(--gold-deep);
+  --printer-screen: #fbf7ea;
+  --printer-bezel: var(--coffee);
+  --printer-key: var(--sophia);
+  --printer-led-off: #cfc6a8;
+  --printer-led-on: var(--gold-deep);
+  --printer-print: var(--coffee);
+  --printer-slot: var(--coffee);
 
-  /* Бумага ленты и этикеток */
-  --paper: #fffdf7;
-  --paper-shadow: rgba(60, 30, 4, 0.28);
+  /* Бумага ленты и этикеток — всегда светлая, как настоящая */
+  --paper: #fffcf2;
+  --paper-shadow: rgba(43, 25, 12, 0.3);
 
   /* Этикетка */
-  --label-paper: #fffdf7;
-  --label-ink: #2e1a05;
-  --label-line: #e4dac4;
-  --label-muted: #8c7b5e;
+  --label-paper: #fffcf2;
+  --label-ink: var(--coffee);
+  --label-line: #e6dcc0;
+  --label-muted: #85735c;
   --label-before-bg: #141414;
   --label-before-ink: #f2f2f2;
   --label-before-brand: #d23c3c;
 
   /* Категории товара — в гамме палитры, достаточно тёмные под белый текст */
-  --cat-green: #6c7d1c;
-  --cat-oolong: #b27a00;
-  --cat-red: #a4471f;
-  --cat-coffee: var(--brown);
+  --cat-green: #6e6d1a;
+  --cat-oolong: #a7731f;
+  --cat-red: #9a4426;
+  --cat-coffee: var(--coffee);
 
   /* Предупреждение */
-  --warning-bg: var(--yellow);
-  --warning-ink: var(--brown);
-  --mark-no: #a4471f;
-  --mark-yes: #6c7d1c;
+  --warning-bg: var(--gold);
+  --warning-ink: var(--coffee);
+  --mark-no: #9a4426;
+  --mark-yes: var(--gold-deep);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: var(--coffee);
+  --color-text: var(--sophia);
+  --color-muted: #cdbf9e;
+  --color-surface: rgba(245, 237, 212, 0.07);
+  --color-line: rgba(245, 237, 212, 0.16);
+
+  --color-button: var(--gold);
+  --color-on-button: var(--coffee);
+  --color-focus: var(--gold);
+
+  --grain-alpha: 0.12;
+
+  --printer-bezel: #170d05;
+  --printer-slot: #170d05;
+  --paper-shadow: rgba(0, 0, 0, 0.55);
 }

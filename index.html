@@ -11,6 +11,18 @@
       href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Тема до загрузки React: сохранённый выбор или системная настройка
+      ;(function () {
+        var theme = 'light'
+        try {
+          var saved = localStorage.getItem('label-app:theme')
+          theme = saved === 'dark' || saved === 'light' ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        } catch (e) {}
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <title>Этикетка · Viktoria Shu</title>
   </head>
   <body>

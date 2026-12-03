@@ -23,8 +23,14 @@ export function PrinterPage(props: Props) {
         <h1 className="page-title" id="printer-title">Всё началось с&nbsp;этикеток</h1>
         <div className="page-printer__hint-row">
           <p className="page-printer__hint">Выбери опции и запускай печать</p>
-          <button type="button" className="page-printer__why" onClick={() => setAboutOpen(true)}>
-            Почему так?
+          <button
+            type="button"
+            className="page-printer__why"
+            onClick={() => setAboutOpen(true)}
+            aria-label="Почему так?"
+            title="Почему так?"
+          >
+            ?
           </button>
         </div>
       </div>

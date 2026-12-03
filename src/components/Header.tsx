@@ -1,6 +1,7 @@
 import { routeHref } from '../hooks/useRoute'
 import type { Route } from '../hooks/useRoute'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 import './Header.css'
 
 const LINKS: { route: Route; label: string }[] = [
@@ -25,6 +26,7 @@ export function Header({ route }: { route: Route }) {
             </li>
           ))}
         </ul>
+        <ThemeToggle />
       </nav>
     </header>
   )

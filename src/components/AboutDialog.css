@@ -5,7 +5,7 @@
   border: 0;
   border-radius: 28px;
   background: var(--paper);
-  color: var(--color-text);
+  color: var(--coffee);
 }
 
 .about::backdrop {
@@ -34,14 +34,14 @@
   height: 40px;
   border: 0;
   border-radius: 50%;
-  background: var(--color-line);
-  color: var(--color-text);
+  background: rgba(43, 25, 12, 0.08);
+  color: var(--coffee);
   font-size: 16px;
   cursor: pointer;
 }
 
 .about__close:focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--coffee);
   outline-offset: 2px;
 }
 
@@ -76,7 +76,7 @@
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 12px;
   padding: 14px 0;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid rgba(43, 25, 12, 0.14);
 }
 
 .about__num {
