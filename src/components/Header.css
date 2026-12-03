@@ -1,0 +1,122 @@
+.header {
+  position: sticky;
+  top: 16px;
+  z-index: 10;
+  padding: 0 var(--space-3);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.header__logo {
+  display: flex;
+  color: var(--color-text);
+}
+
+.header__logo-mark {
+  width: auto;
+  height: 42px;
+}
+
+.header__links {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.header__links a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.header__links a:hover {
+  background: var(--color-line);
+}
+
+.header__links a[aria-current='page'] {
+  background: var(--color-text);
+  color: var(--color-on-button);
+}
+
+.header__cta {
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s;
+}
+
+.header__cta:hover {
+  transform: translateY(-1px);
+}
+
+.header a:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Планшет: ссылки переезжают на вторую строку под шапкой */
+@media (max-width: 900px) {
+  .header__bar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-radius: 28px;
+  }
+
+  .header__links {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    top: 10px;
+    padding: 0 var(--space-2);
+  }
+
+  .header__bar {
+    gap: 8px;
+    padding: 8px 8px 6px 16px;
+  }
+
+  .header__logo-mark {
+    height: 36px;
+  }
+
+  .header__links a {
+    padding: 7px 9px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .header__cta {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}

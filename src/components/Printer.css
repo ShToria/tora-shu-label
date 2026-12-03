@@ -1,0 +1,488 @@
+.printer {
+  --pad: 22px;
+  --device-w: 540px;
+  --base-h: 64px;
+  --key: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.printer__device {
+  width: min(100%, var(--device-w));
+}
+
+/* Верхний блок: экран и кнопки */
+.printer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--pad);
+  padding: var(--pad);
+  background: var(--printer-body);
+  border: 2px solid var(--printer-edge);
+  border-bottom-width: 4px;
+  border-radius: 40px 40px 10px 10px;
+}
+
+.printer__screen {
+  padding: 10px;
+  background: var(--printer-bezel);
+  border-radius: 24px;
+}
+
+.printer__display {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 360px;
+  padding: 14px;
+  background: var(--printer-screen);
+  border-radius: 16px;
+}
+
+/* Статус галочками */
+.printer__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--label-muted);
+}
+
+.printer__chips li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.printer__chips li.is-on {
+  color: var(--color-text);
+}
+
+.printer__chip-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.printer__chip-icon circle.is-off {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.printer__chip-icon circle.is-on {
+  fill: var(--printer-led-on);
+}
+
+.printer__chip-icon path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.printer__note {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label-muted);
+}
+
+.printer__single {
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.printer__single .round-label {
+  width: min(100%, 260px);
+}
+
+.printer__series {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.printer__series li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.printer__series .round-label {
+  width: min(100%, 140px);
+}
+
+/* Кнопки */
+.printer__controls {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.printer__ctrl {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.printer__btn {
+  display: grid;
+  place-items: center;
+  width: var(--key);
+  height: var(--key);
+  padding: 0;
+  border: 2px solid var(--printer-edge);
+  border-radius: 50%;
+  background: var(--printer-key);
+  box-shadow: 0 4px 0 var(--printer-edge);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.printer__btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--printer-edge);
+}
+
+.printer__btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.printer__led {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--printer-led-off);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.printer__btn[aria-pressed='true'] .printer__led {
+  background: var(--printer-led-on);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--printer-led-on) 25%, transparent);
+}
+
+.printer__btn--print {
+  width: calc(var(--key) + 8px);
+  height: calc(var(--key) + 8px);
+  border-color: var(--printer-bezel);
+  background: var(--color-button);
+  box-shadow: 0 4px 0 var(--printer-bezel);
+}
+
+.printer__btn--print:active {
+  box-shadow: 0 1px 0 var(--printer-bezel);
+}
+
+/* Подписи справа от корпуса (десктоп) */
+.printer__caption {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--pad) + 22px);
+  width: 210px;
+  margin: 0;
+  transform: translateY(-50%);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.printer__caption b {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Нижний блок со щелью */
+.printer__base {
+  position: relative;
+  height: var(--base-h);
+  background: var(--printer-shade);
+  border: 2px solid var(--printer-edge);
+  border-top: 0;
+  border-radius: 0 0 32px 32px;
+}
+
+.printer__slot {
+  position: absolute;
+  top: 0;
+  left: 18%;
+  right: 18%;
+  height: 6px;
+  border-radius: 0 0 4px 4px;
+  background: var(--printer-slot);
+}
+
+/* Лента: контейнер обрезает всё выше щели, бумага выезжает вниз поверх корпуса */
+.printer__output {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  width: min(100%, var(--device-w));
+  margin-top: calc(-1 * var(--base-h) + 2px);
+  padding: 0 24px 40px;
+  overflow: hidden;
+}
+
+.printer__feed {
+  animation: tape-feed 1.9s both;
+}
+
+.printer__paper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 220px;
+  padding: 26px 16px 22px;
+  background: var(--paper);
+  box-shadow: 0 10px 18px -8px var(--paper-shadow);
+  transform-origin: top center;
+  animation: tape-sway 1.4s ease-in-out 1.9s both;
+}
+
+/* Неровный оторванный край снизу */
+.printer__paper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background:
+    linear-gradient(-45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 8px repeat-x,
+    linear-gradient(45deg, transparent 6px, var(--paper) 0) 0 0 / 12px 8px repeat-x;
+}
+
+.printer__paper .round-label {
+  width: 180px;
+}
+
+/* Подача рывками, как у мотора принтера */
+@keyframes tape-feed {
+  0% { transform: translateY(-100%); }
+  28% { transform: translateY(-66%); }
+  36% { transform: translateY(-64%); }
+  64% { transform: translateY(-24%); }
+  72% { transform: translateY(-22%); }
+  100% { transform: translateY(0); }
+}
+
+/* Бумага чуть покачивается, когда вышла */
+@keyframes tape-sway {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(1.6deg); }
+  60% { transform: rotate(-1deg); }
+  85% { transform: rotate(0.4deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Предупреждение на экране принтера */
+.warn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  outline: none;
+}
+
+.warn__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--warning-bg);
+  color: var(--warning-ink);
+}
+
+.warn__icon {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+.warn__icon path:first-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.warn__icon path:last-child {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.warn__title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.warn__sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.warn__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--label-ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.warn__list li + li {
+  padding-top: 12px;
+  border-top: 1px solid var(--label-line);
+}
+
+.warn__item-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.warn__line {
+  position: relative;
+  margin: 0 0 4px;
+  padding-left: 22px;
+}
+
+.warn__line::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+}
+
+.warn__line--no::before {
+  content: '✕';
+  color: var(--mark-no);
+}
+
+.warn__line--yes::before {
+  content: '✓';
+  color: var(--mark-yes);
+}
+
+.warn__outro {
+  margin: 0;
+  color: var(--label-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.warn__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.warn__btn {
+  padding: 11px 18px;
+  border: 2px solid var(--color-button);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-button);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.warn__btn--main {
+  background: var(--color-button);
+  color: var(--color-on-button);
+}
+
+.warn__btn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Подписям справа нужно место: на узких экранах кнопки встают рядом под экраном */
+@media (max-width: 1080px) {
+  .printer {
+    --key: 50px;
+  }
+
+  .printer__top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .printer__controls {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .printer__ctrl {
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .printer__caption {
+    position: static;
+    width: auto;
+    transform: none;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  .printer__caption b {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .printer {
+    --pad: 14px;
+    --base-h: 48px;
+  }
+
+  .printer__top {
+    border-radius: 30px 30px 8px 8px;
+  }
+
+  .printer__display {
+    min-height: 0;
+  }
+
+  /* На телефоне под кнопками только названия, пояснения остаются для скринридера */
+  .printer__caption span {
+    display: none;
+  }
+}
