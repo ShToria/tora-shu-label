@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
-export type Route = 'printer' | 'workflow' | 'stack'
+export type Route = 'printer' | 'history' | 'workflow' | 'stack'
 
-const ROUTES: Route[] = ['printer', 'workflow', 'stack']
+const ROUTES: Route[] = ['printer', 'history', 'workflow', 'stack']
 
 /** Адрес страницы в hash: #/workflow, #/stack… Пустой hash — принтер.
  *  Hash не требует настройки сервера: на Vercel и локально работает одинаково. */

@@ -1,7 +1,6 @@
-import { useState } from 'react'
-import { AboutDialog } from '../components/AboutDialog'
 import { Printer } from '../components/Printer'
 import { PRODUCTS } from '../data/products'
+import { routeHref } from '../hooks/useRoute'
 import type { ModeKey, Modes, PrintJob } from '../types'
 
 interface Props {
@@ -15,27 +14,18 @@ interface Props {
 }
 
 export function PrinterPage(props: Props) {
-  const [aboutOpen, setAboutOpen] = useState(false)
-
   return (
     <section className="page-printer" aria-labelledby="printer-title">
       <div className="page-printer__head">
         <h1 className="page-title" id="printer-title">Всё началось с&nbsp;этикеток</h1>
         <div className="page-printer__hint-row">
           <p className="page-printer__hint">Выбери опции и запускай печать</p>
-          <button
-            type="button"
-            className="page-printer__why"
-            onClick={() => setAboutOpen(true)}
-            aria-label="Почему так?"
-            title="Почему так?"
-          >
+          <a className="page-printer__why" href={routeHref('history')} aria-label="Почему так? История" title="Почему так?">
             ?
-          </button>
+          </a>
         </div>
       </div>
       <Printer products={PRODUCTS} {...props} />
-      <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </section>
   )
 }

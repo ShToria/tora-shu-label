@@ -516,6 +516,11 @@
     gap: 8px;
   }
 
+  /* Обычные кнопки меньше «Печати»: добираем разницу отступами, чтобы центры стояли на одной линии */
+  .printer__btn:not(.printer__btn--print) {
+    margin: 7px 0;
+  }
+
   .printer__caption {
     position: static;
     width: auto;

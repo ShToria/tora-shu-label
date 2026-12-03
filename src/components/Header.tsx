@@ -6,6 +6,7 @@ import './Header.css'
 
 const LINKS: { route: Route; label: string }[] = [
   { route: 'printer', label: 'Принтер' },
+  { route: 'history', label: 'История' },
   { route: 'workflow', label: 'AI Workflow' },
   { route: 'stack', label: 'Стек' },
 ]
@@ -19,7 +20,7 @@ export function Header({ route }: { route: Route }) {
         </a>
         <ul className="header__links">
           {LINKS.map((l) => (
-            <li key={l.route}>
+            <li key={l.route} className={l.route === 'printer' ? 'header__home' : undefined}>
               <a href={routeHref(l.route)} aria-current={route === l.route ? 'page' : undefined}>
                 {l.label}
               </a>

@@ -2,11 +2,12 @@ import {
   AI_MISTAKES,
   CHECKS,
   CONTEXT,
+  DAYS,
   MY_PART,
   PROMPTS,
   ROLES,
-  STAGES,
   STAGES_NOTE,
+  TOTAL,
   TOKENS,
   TOOLS,
 } from '../data/workflow'
@@ -41,14 +42,22 @@ export function WorkflowPage() {
 
       <section className="doc__section" aria-labelledby="wf-stages">
         <h2 id="wf-stages">Этапы и время</h2>
-        <ol className="doc__stages">
-          {STAGES.map((s) => (
-            <li key={s.title}>
-              <span>{s.title}</span>
-              <time>{s.when}</time>
+        <ol className="doc__days">
+          {DAYS.map((d) => (
+            <li key={d.date}>
+              <p className="doc__day">
+                {d.date}
+                <span>{d.hours}</span>
+              </p>
+              <ul>
+                {d.stages.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
             </li>
           ))}
         </ol>
+        <p className="doc__total">{TOTAL}</p>
         <p className="doc__note">{STAGES_NOTE}</p>
       </section>
 

@@ -120,8 +120,15 @@
   }
 
   .header__links a {
-    padding: 8px 10px;
+    padding: 8px 9px;
     font-size: 14px;
     white-space: nowrap;
+  }
+}
+
+/* Узкий телефон: на принтер ведёт логотип, отдельная ссылка не помещается */
+@media (max-width: 420px) {
+  .header__home {
+    display: none;
   }
 }

@@ -94,36 +94,6 @@
   margin-top: var(--space-4);
 }
 
-/* Этапы: настоящая последовательность, поэтому нумерация */
-.doc__stages {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: stage;
-}
-
-.doc__stages li {
-  display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
-  gap: var(--space-2);
-  align-items: baseline;
-  padding: 12px 0;
-  border-top: 1px solid var(--color-line);
-  font-size: 17px;
-  counter-increment: stage;
-}
-
-.doc__stages li::before {
-  content: counter(stage);
-  font-weight: 800;
-}
-
-.doc__stages time {
-  color: var(--color-muted);
-  font-size: 15px;
-  white-space: nowrap;
-}
-
 /* Промпты */
 .doc__quotes {
   display: flex;
@@ -202,12 +172,113 @@
     gap: 4px;
   }
 
-  .doc__stages li {
-    grid-template-columns: 28px minmax(0, 1fr);
+}
+
+/* История: шаги по порядку */
+.doc__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.doc__steps li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: var(--space-2);
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+  counter-increment: step;
+}
+
+.doc__steps li::before {
+  content: counter(step);
+  grid-row: 1 / 3;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.doc__steps h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.doc__steps p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.doc__back {
+  display: inline-block;
+  margin-top: var(--space-4);
+  padding: 13px 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.doc__back:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Этапы по дням */
+.doc__days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc__days > li {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 6px var(--space-3);
+  padding: 16px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.doc__day {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.doc__day span {
+  display: block;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.doc__days ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.doc__days ul li::marker {
+  color: var(--color-accent);
+}
+
+.doc__total {
+  margin: var(--space-2) 0 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .doc__days > li {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .doc__stages time {
-    grid-column: 2;
-    white-space: normal;
+  .doc__day span {
+    display: inline;
+    margin-left: 8px;
   }
 }

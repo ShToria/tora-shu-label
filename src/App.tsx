@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Header } from './components/Header'
 import { PRODUCTS } from './data/products'
 import { useRoute } from './hooks/useRoute'
+import { HistoryPage } from './pages/HistoryPage'
 import { PrinterPage } from './pages/PrinterPage'
 import { StackPage } from './pages/StackPage'
 import { WorkflowPage } from './pages/WorkflowPage'
@@ -57,6 +58,7 @@ function App() {
             onGoBack={goBack}
           />
         )}
+        {route === 'history' && <HistoryPage />}
         {route === 'workflow' && <WorkflowPage />}
         {route === 'stack' && <StackPage />}
       </main>
