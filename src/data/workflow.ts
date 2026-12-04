@@ -60,6 +60,7 @@ export const DAYS: { date: string; short: string; hours: number | null; stages: 
       'Чек на ленте',
       'Оформление AI Workflow и Стека',
       'Шрифтовая пара, звуки, шапка для телефона',
+      'Мои этикетки Leaf and Bean в векторе: 4 товара × 4 варианта',
     ],
   },
 ]
