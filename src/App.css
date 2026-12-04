@@ -52,7 +52,9 @@
 
 .page-printer__hint {
   margin: 0;
-  font-size: 17px;
+  font-family: var(--font-accent);
+  font-size: 23px;
+  font-style: italic;
   font-weight: 500;
 }
 

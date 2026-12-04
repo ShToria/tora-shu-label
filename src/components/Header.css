@@ -5,13 +5,16 @@
   padding: 0 var(--space-3);
 }
 
+/* Три зоны: логотип — вкладки по центру — звук и тема */
 .header__bar {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: var(--space-3);
   max-width: 1040px;
   margin: 0 auto;
-  padding: 6px 12px 6px 20px; /* справа отступ больше: переключатель темы не прилипает к краю */
+  padding: 6px 8px 6px 20px;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
@@ -21,6 +24,7 @@
 
 .header__logo {
   display: flex;
+  justify-self: start;
   color: var(--color-text);
 }
 
@@ -32,7 +36,7 @@
 .header__links {
   display: flex;
   gap: 4px;
-  margin: 0 0 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -57,9 +61,82 @@
   color: var(--color-on-accent);
 }
 
+.header__end {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Звук и тема — настройки, а не разделы: отдельная капсула внутри шапки */
 .header__tools {
   display: flex;
-  flex: none;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+}
+
+/* Бургер виден только на узких экранах */
+.header__burger {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.header__burger:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Три полоски, при открытом меню — крестик */
+.header__burger span,
+.header__burger span::before,
+.header__burger span::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.header__burger span {
+  position: relative;
+}
+
+.header__burger span::before,
+.header__burger span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.header__burger span::before {
+  top: -6px;
+}
+
+.header__burger span::after {
+  top: 6px;
+}
+
+.is-open .header__burger span {
+  background: transparent;
+}
+
+.is-open .header__burger span::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.is-open .header__burger span::after {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .theme-toggle {
@@ -77,7 +154,7 @@
 }
 
 .theme-toggle:hover {
-  background: var(--color-line);
+  background: var(--color-surface); /* внутри капсулы: светлее её фона */
 }
 
 .theme-toggle:focus-visible {
@@ -108,48 +185,51 @@
 
   .header__bar {
     gap: 8px;
-    padding: 6px 10px 6px 14px;
+    padding: 6px 6px 6px 14px;
   }
 
   .header__logo-mark {
     height: 31px;
   }
 
-  .header__links {
-    gap: 0;
-  }
-
-  .theme-toggle {
-    width: 40px;
-    height: 40px;
-  }
-
   .header__links a {
-    padding: 8px 9px;
+    padding: 8px 10px;
     font-size: 14px;
     white-space: nowrap;
   }
 }
 
-/* Узкий телефон: на принтер ведёт логотип, отдельная ссылка не помещается */
-@media (max-width: 420px) {
-  .header__home {
-    display: none;
-  }
-}
-
-/* Самые узкие телефоны: две круглые кнопки (звук и тема) и три ссылки — чуть плотнее */
-@media (max-width: 380px) {
+/* Узкие экраны: все вкладки не помещаются — складываем их в меню под шапкой */
+@media (max-width: 600px) {
   .header__bar {
-    gap: 4px;
+    grid-template-columns: 1fr auto;
   }
 
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
+  .header__burger {
+    display: grid;
+  }
+
+  .header__links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--color-line);
+    border-radius: 28px;
+    background: var(--color-menu); /* непрозрачный: текст страницы не просвечивает */
+    box-shadow: 0 16px 32px -16px rgba(43, 25, 12, 0.35);
+  }
+
+  .is-open .header__links {
+    display: flex;
   }
 
   .header__links a {
-    padding: 8px 7px;
+    padding: 13px 18px; /* строка не ниже 44 px — удобно попасть пальцем */
+    font-size: 17px;
   }
 }

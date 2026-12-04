@@ -31,7 +31,7 @@ export function CodeShare() {
           </div>
         ))}
         <div className="share__tile share__tile--total">
-          <span className="share__label">строк кода всего</span>
+          <span className="share__label">Строк кода всего</span>
           <b className="share__pct">{fmt(total)}</b>
         </div>
       </div>

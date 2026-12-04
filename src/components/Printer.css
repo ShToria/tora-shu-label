@@ -32,7 +32,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: calc(var(--pad) + 8px);
-  padding: calc(var(--pad) + 14px) calc(var(--pad) + 8px) calc(var(--pad) + 14px) calc(var(--pad) + 10px);
+  padding: calc(var(--pad) + 14px) calc(var(--pad) + 18px) calc(var(--pad) + 14px) calc(var(--pad) + 14px); /* слева = сверху; справа больше — кнопки не жмутся к краю */
   border-radius: var(--body-r) var(--body-r) 0 0;
 }
 

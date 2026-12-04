@@ -6,7 +6,11 @@ export function HistoryPage() {
   return (
     <article className="doc" aria-labelledby="history-title">
       <h1 className="page-title" id="history-title">История</h1>
-      <p className="doc__lead">{STORY}</p>
+      <p className="doc__lead">
+        {STORY.before}
+        <span className="voice">{STORY.quote}</span>
+        {STORY.after}
+      </p>
 
       <section className="doc__section" aria-labelledby="history-order">
         <h2 id="history-order">Почему кнопки в таком порядке</h2>
@@ -15,7 +19,10 @@ export function HistoryPage() {
           {STEPS.map((s) => (
             <li key={s.title}>
               <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <p>
+                {s.quote && <span className="voice">{s.quote}</span>}
+                {s.text}
+              </p>
             </li>
           ))}
         </ol>

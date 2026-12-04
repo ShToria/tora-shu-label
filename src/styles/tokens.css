@@ -15,6 +15,7 @@
   --color-text: var(--coffee);
   --color-muted: #5d4a39;
   --color-surface: rgba(255, 252, 240, 0.72);
+  --color-menu: #fbf6e6;
   --color-line: rgba(43, 25, 12, 0.14);
 
   /* Основная кнопка */
@@ -29,7 +30,8 @@
 
   --font-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
-  /* Пара к гротеску: контрастный курсив с засечками — названия пунктов, даты, заголовки выносок */
+  /* Пара к гротеску: контрастный курсив с засечками — «живой голос» страницы:
+     реплики и цитаты, названия пунктов, даты. Интерфейс принтера говорит гротеском */
   --font-accent: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   --radius: 8px;
@@ -89,6 +91,7 @@
   --color-text: var(--sophia);
   --color-muted: #cdbf9e;
   --color-surface: rgba(245, 237, 212, 0.07);
+  --color-menu: #3a2618;
   --color-line: rgba(245, 237, 212, 0.16);
 
   --color-button: var(--gold);

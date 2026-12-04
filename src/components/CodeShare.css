@@ -87,11 +87,6 @@
   letter-spacing: 0;
 }
 
-.share__tile--logic .share__pct,
-.share__tile--total .share__pct {
-  font-size: 36px;
-}
-
 /* Расшифровка */
 .share__legend {
   margin: 0;
@@ -204,10 +199,5 @@
 
   .share__pct {
     font-size: 40px;
-  }
-
-  .share__tile--logic .share__pct,
-  .share__tile--total .share__pct {
-    font-size: 30px;
   }
 }
