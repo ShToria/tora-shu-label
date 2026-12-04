@@ -78,7 +78,12 @@ function App() {
         {route === 'stack' && <StackPage />}
       </main>
 
-      <footer className="footer">© 2026 Viktoria Shu · GitHub ShToria</footer>
+      <footer className="footer">
+        © 2026 Viktoria Shu ·{' '}
+        <a href="https://github.com/ShToria/tora-shu-label" target="_blank" rel="noreferrer">
+          GitHub ShToria
+        </a>
+      </footer>
     </div>
   )
 }

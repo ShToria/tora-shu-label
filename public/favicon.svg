@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Значок вкладки: круглая этикетка в цветах принтера -->
+  <circle cx="16" cy="16" r="15" fill="#979627"/>
+  <circle cx="16" cy="16" r="10.5" fill="#f5edd4"/>
+  <circle cx="16" cy="16" r="7" fill="none" stroke="#2b190c" stroke-width="1.6" stroke-dasharray="2.2 1.8"/>
+  <circle cx="16" cy="16" r="2.6" fill="#2b190c"/>
+</svg>
