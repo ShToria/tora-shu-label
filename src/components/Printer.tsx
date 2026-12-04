@@ -184,6 +184,7 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
         </div>
 
         <div className="printer__base">
+          {job && <div className="printer__slot-paper" aria-hidden="true" />}
           <div className="printer__slot" aria-hidden="true" />
         </div>
       </div>

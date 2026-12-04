@@ -1,6 +1,7 @@
 /* Чек: узкая моноширинная «кассовая» вёрстка — это сам предмет, а не интерфейс */
 .receipt {
   width: 100%;
+  margin-bottom: 14px; /* отступ до этикеток не меньше, чем между ними */
   color: var(--coffee);
   font-family: var(--font-mono);
   font-size: 12px;

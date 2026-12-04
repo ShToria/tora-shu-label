@@ -49,7 +49,8 @@
   --printer-led-on: var(--gold-deep);
   /* Кнопка «Печать»: жёлтый, как плашка варнинга; тень — тёмный жёлтый, чтобы кнопка не сливалась */
   --printer-print: #ffb701;
-  --printer-print-shadow: #b98400;
+  --printer-print-shadow: #7d5900;
+  --printer-print-edge: #9a6e00;
   --printer-slot: var(--coffee);
 
   /* Бумага ленты и этикеток — всегда светлая, как настоящая */
