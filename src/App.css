@@ -35,6 +35,12 @@
   text-align: center;
 }
 
+/* Заголовок ровно по ширине корпуса принтера (580 px) — подобрано замером */
+.page-printer .page-title {
+  font-size: 52.5px;
+  white-space: nowrap;
+}
+
 .page-printer__hint-row {
   display: flex;
   flex-wrap: wrap;
@@ -96,6 +102,11 @@
   .page-printer {
     gap: var(--space-3);
     padding-top: 40px;
+  }
+
+  .page-printer .page-title {
+    font-size: clamp(34px, 10vw, 44px);
+    white-space: normal;
   }
 
   .footer {

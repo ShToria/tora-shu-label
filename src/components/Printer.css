@@ -1,7 +1,7 @@
 .printer {
   --pad: 22px;
-  --device-w: 540px;
-  --base-h: 92px;
+  --device-w: 580px;
+  --base-h: 112px;
   --body-r: 64px; /* большие скругления корпуса, как в рисунке */
   --key: 56px;
   --display-h: 400px; /* экран фиксированной высоты: принтер не меняет размер от содержимого */
@@ -43,7 +43,8 @@
   bottom: 0;
   width: 9px;
   height: 64px;
-  background: var(--gold-deep);
+  background: var(--gold-shade);
+  box-shadow: inset 0 0 0 2px var(--gold-deep);
 }
 
 .printer__top::before {
@@ -254,7 +255,7 @@
   position: absolute;
   top: 50%;
   left: calc(100% + var(--pad) + 36px);
-  width: 250px;
+  width: 240px;
   margin: 0;
   transform: translateY(-50%);
   font-size: 14px;
@@ -267,6 +268,12 @@
   font-weight: 800;
 }
 
+/* «Печать» — главная кнопка, подпись крупнее, как и сама кнопка */
+.printer__ctrl:last-child .printer__caption b {
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
 /* Нижний блок со щелью */
 .printer__base {
   position: relative;
@@ -275,14 +282,16 @@
   border-radius: 0 0 var(--body-r) var(--body-r);
 }
 
-/* Отрывная зубчатая кромка над стыком */
+/* Отрывная зубчатая кромка над стыком. round — целое число зубчиков, крайние не обрезаются.
+   Кромка лежит поверх ленты: бумага выходит из-под зубчиков */
 .printer__slot {
   position: absolute;
   bottom: 100%;
   left: 9%;
   right: 9%;
+  z-index: 2;
   height: 7px;
-  background: conic-gradient(from 135deg at 50% 0, var(--printer-slot) 90deg, transparent 0) 0 0 / 9px 100% repeat-x;
+  background: conic-gradient(from 135deg at 50% 0, var(--printer-slot) 90deg, transparent 0) 0 0 / 9px 100% round;
 }
 
 /* Лента: контейнер обрезает всё выше щели, бумага выезжает вниз поверх корпуса */
@@ -292,7 +301,7 @@
   display: flex;
   justify-content: center;
   width: min(100%, var(--device-w));
-  margin-top: calc(-1 * var(--base-h) + 2px);
+  margin-top: calc(-1 * var(--base-h) - 4px); /* верх ленты прячется под зубчиками */
   padding: 0 24px 40px;
   overflow: hidden;
 }
@@ -495,7 +504,7 @@
 }
 
 /* Подписям справа нужно место: на узких экранах кнопки встают рядом под экраном */
-@media (max-width: 1120px) {
+@media (max-width: 1200px) {
   .printer {
     --key: 50px;
   }
@@ -532,12 +541,16 @@
   .printer__caption b {
     font-size: 13px;
   }
+
+  .printer__ctrl:last-child .printer__caption b {
+    font-size: 15px;
+  }
 }
 
 @media (max-width: 760px) {
   .printer {
     --pad: 12px;
-    --base-h: 60px;
+    --base-h: 76px;
     --body-r: 40px;
   }
 
