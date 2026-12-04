@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { playFeed, playKey, playPrintKey, playWarning } from './lib/sound'
 import { Header } from './components/Header'
 import { PRODUCTS } from './data/products'
 import { useRoute } from './hooks/useRoute'
@@ -22,11 +23,13 @@ function App() {
 
   const toggle = (key: ModeKey) => {
     setWarningOpen(false) // любое переключение закрывает предупреждение
+    playKey(!modes[key])
     setModes((m) => ({ ...m, [key]: !m[key] }))
   }
 
   const print = () => {
     setWarningOpen(false)
+    playFeed()
     setJob({
       id: Date.now(),
       products: modes.auto ? PRODUCTS : [PRODUCTS[0]],
@@ -35,9 +38,21 @@ function App() {
   }
 
   // Если включено не всё — сначала предупреждение, печать только по подтверждению
-  const requestPrint = () => (missing.length > 0 ? setWarningOpen(true) : print())
+  const requestPrint = () => {
+    playPrintKey()
+    if (missing.length > 0) {
+      setWarningOpen(true)
+      playWarning()
+    } else print()
+  }
+
+  const printAnyway = () => {
+    playKey()
+    print()
+  }
 
   const goBack = () => {
+    playKey(false)
     setWarningOpen(false)
     document.getElementById(`btn-${missing[0]}`)?.focus()
   }
@@ -54,7 +69,7 @@ function App() {
             warning={warningOpen ? missing : null}
             onToggle={toggle}
             onPrint={requestPrint}
-            onPrintAnyway={print}
+            onPrintAnyway={printAnyway}
             onGoBack={goBack}
           />
         )}

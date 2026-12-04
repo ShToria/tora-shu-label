@@ -1,6 +1,7 @@
 import { routeHref } from '../hooks/useRoute'
 import type { Route } from '../hooks/useRoute'
 import { Logo } from './Logo'
+import { SoundToggle } from './SoundToggle'
 import { ThemeToggle } from './ThemeToggle'
 import './Header.css'
 
@@ -27,7 +28,10 @@ export function Header({ route }: { route: Route }) {
             </li>
           ))}
         </ul>
-        <ThemeToggle />
+        <div className="header__tools">
+          <SoundToggle />
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
   )

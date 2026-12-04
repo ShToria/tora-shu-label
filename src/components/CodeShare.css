@@ -111,16 +111,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
-  font-weight: 700;
+  font-family: var(--font-accent);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
+/* Число строк — тихий моно, третий уровень */
 .share__legend dt span {
   margin-left: auto;
   color: var(--color-muted);
-  font-size: 14px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: normal;
+  opacity: 0.75;
 }
 
 .share__legend dd {
@@ -171,7 +176,10 @@
 .share__live b {
   display: block;
   margin-bottom: 4px;
-  font-size: 16px;
+  font-family: var(--font-accent);
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 500;
 }
 
 .share__live code {

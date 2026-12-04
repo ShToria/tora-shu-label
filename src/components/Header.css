@@ -57,6 +57,11 @@
   color: var(--color-on-accent);
 }
 
+.header__tools {
+  display: flex;
+  flex: none;
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -130,5 +135,21 @@
 @media (max-width: 420px) {
   .header__home {
     display: none;
+  }
+}
+
+/* Самые узкие телефоны: две круглые кнопки (звук и тема) и три ссылки — чуть плотнее */
+@media (max-width: 380px) {
+  .header__bar {
+    gap: 4px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header__links a {
+    padding: 8px 7px;
   }
 }

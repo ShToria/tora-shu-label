@@ -80,9 +80,11 @@
 }
 
 .days__log dt {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.55;
+  font-family: var(--font-accent);
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .days__log dd {

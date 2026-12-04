@@ -1,9 +1,9 @@
 {
-  "total": 2679,
+  "total": 2912,
   "lines": {
-    "styles": 1569,
-    "components": 784,
-    "content": 247,
-    "logic": 79
+    "styles": 1607,
+    "components": 826,
+    "content": 252,
+    "logic": 227
   }
 }
