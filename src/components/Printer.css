@@ -444,6 +444,10 @@
   letter-spacing: 0.02em;
 }
 
+.warn__items {
+  display: block;
+}
+
 .warn__sub {
   margin: 4px 0 0;
   font-size: 14px;

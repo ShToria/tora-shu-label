@@ -93,7 +93,11 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                     <div>
                       <p className="warn__title" id="warn-title">WARNING!</p>
                       <p className="warn__sub" id="warn-sub">
-                        Рекомендую доработать: {warning.map((k) => WARNINGS[k].title).join(', ')}
+                        Рекомендую доработать:{' '}
+                        {/* Если пунктов несколько, они переносятся на новую строку все вместе */}
+                        <span className={warning.length > 1 ? 'warn__items' : undefined}>
+                          {warning.map((k) => WARNINGS[k].title).join(', ')}
+                        </span>
                       </p>
                     </div>
                   </div>

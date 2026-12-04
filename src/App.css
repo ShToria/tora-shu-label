@@ -43,7 +43,7 @@
 
 .page-printer__hint-row {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* «?» всегда в одной строке с подсказкой */
   align-items: center;
   justify-content: center;
   gap: 10px;
@@ -53,12 +53,14 @@
 .page-printer__hint {
   margin: 0;
   font-family: var(--font-accent);
-  font-size: 23px;
+  font-size: clamp(17px, 5.4vw, 23px); /* на узком экране чуть мельче, чтобы «?» поместился рядом */
+  white-space: nowrap;
   font-style: italic;
   font-weight: 500;
 }
 
 .page-printer__why {
+  flex: none;
   display: grid;
   place-items: center;
   width: 36px;

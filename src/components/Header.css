@@ -77,8 +77,8 @@
   background: var(--color-line);
 }
 
-/* Бургер виден только на узких экранах */
-.header__burger {
+/* Кнопки «⋯» и бургер видны только на телефоне */
+.header__icon-btn {
   display: none;
   place-items: center;
   width: 44px;
@@ -91,15 +91,26 @@
   cursor: pointer;
 }
 
-.header__burger:focus-visible {
+.header__icon-btn:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-/* Три полоски, при открытом меню — крестик */
-.header__burger span,
-.header__burger span::before,
-.header__burger span::after {
+.header__more svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* «⋯» при открытых настройках — в цвет капсулы */
+.tools-open .header__more {
+  background: var(--color-line);
+}
+
+/* Три полоски бургера, при открытом меню — крестик */
+.header__burger-lines,
+.header__burger-lines::before,
+.header__burger-lines::after {
   display: block;
   width: 20px;
   height: 2px;
@@ -108,34 +119,34 @@
   transition: transform 0.2s, background 0.2s;
 }
 
-.header__burger span {
+.header__burger-lines {
   position: relative;
 }
 
-.header__burger span::before,
-.header__burger span::after {
+.header__burger-lines::before,
+.header__burger-lines::after {
   content: '';
   position: absolute;
   left: 0;
 }
 
-.header__burger span::before {
+.header__burger-lines::before {
   top: -6px;
 }
 
-.header__burger span::after {
+.header__burger-lines::after {
   top: 6px;
 }
 
-.is-open .header__burger span {
+.is-open .header__burger-lines {
   background: transparent;
 }
 
-.is-open .header__burger span::before {
+.is-open .header__burger-lines::before {
   transform: translateY(6px) rotate(45deg);
 }
 
-.is-open .header__burger span::after {
+.is-open .header__burger-lines::after {
   transform: translateY(-6px) rotate(-45deg);
 }
 
@@ -177,6 +188,7 @@
   outline-offset: 2px;
 }
 
+/* Телефон: вкладки на виду, звук и тема — за «⋯» во всплывающей капсуле */
 @media (max-width: 760px) {
   .header {
     top: 10px;
@@ -184,7 +196,8 @@
   }
 
   .header__bar {
-    gap: 8px;
+    grid-template-columns: auto 1fr auto;
+    gap: 4px;
     padding: 6px 6px 6px 14px;
   }
 
@@ -192,15 +205,50 @@
     height: 31px;
   }
 
+  .header__links {
+    justify-self: center;
+    gap: 0;
+  }
+
   .header__links a {
-    padding: 8px 10px;
+    padding: 8px 9px;
     font-size: 14px;
     white-space: nowrap;
   }
+
+  .header__more {
+    display: grid;
+  }
+
+  .header__tools {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    display: none;
+    padding: 4px;
+    border: 1px solid var(--color-line);
+    background: var(--color-menu);
+    box-shadow: 0 16px 32px -16px rgba(43, 25, 12, 0.35);
+  }
+
+  .tools-open .header__tools {
+    display: flex;
+  }
+
+  .header__tools .theme-toggle:hover {
+    background: var(--color-line);
+  }
 }
 
-/* Узкие экраны: все вкладки не помещаются — складываем их в меню под шапкой */
-@media (max-width: 600px) {
+/* Узкий телефон: на принтер ведёт логотип, вкладка «Принтер» не помещается */
+@media (max-width: 420px) {
+  .header__home {
+    display: none;
+  }
+}
+
+/* Самые узкие экраны (до 350 px): не помещаются и три вкладки — они уходят в меню за бургером */
+@media (max-width: 350px) {
   .header__bar {
     grid-template-columns: 1fr auto;
   }
@@ -226,6 +274,10 @@
 
   .is-open .header__links {
     display: flex;
+  }
+
+  .header__home {
+    display: block;
   }
 
   .header__links a {
