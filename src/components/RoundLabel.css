@@ -2,29 +2,9 @@
   display: block;
   width: 100%;
   height: auto;
-  font-family: var(--font-sans);
-  /* Текст этикетки — часть картинки, выделять его мышью не нужно */
+  aspect-ratio: 1;
+  /* Этикетка — картинка: не выделяется и не перетаскивается мышью */
   -webkit-user-select: none;
   user-select: none;
+  -webkit-user-drag: none;
 }
-
-/* «Было»: тёмная, тесная, всё в одну кучу */
-.rlb-bg { fill: var(--label-before-bg); }
-.rlb-line { fill: none; stroke: var(--label-before-ink); stroke-width: 0.6; }
-.rlb-ring { fill: var(--label-before-ink); font-size: 7px; letter-spacing: 0.02em; }
-.rlb-tag { fill: #fff; font-size: 8px; font-weight: 700; text-anchor: middle; }
-.rlb-name { fill: var(--label-before-ink); font-size: 12px; font-weight: 800; text-anchor: middle; }
-.rlb-brand { fill: var(--label-before-brand); font-size: 13px; font-style: italic; font-weight: 700; text-anchor: middle; }
-.rlb-specs { fill: var(--label-before-ink); font-size: 6.5px; text-anchor: middle; }
-
-/* «Стало»: светлая, иерархия, категория цветом */
-.rl-paper { fill: var(--label-paper); }
-.rl-edge { fill: none; stroke-width: 3; }
-.rl-inner { fill: none; stroke: var(--label-line); stroke-width: 0.75; }
-.rl-band { fill: none; stroke-width: 18; }
-.rl-band-text { fill: #fff; font-size: 8px; font-weight: 700; letter-spacing: 0.08em; text-anchor: middle; dominant-baseline: central; }
-.rl-name { fill: var(--label-ink); font-weight: 800; letter-spacing: 0.02em; text-anchor: middle; }
-.rl-specs { fill: var(--label-ink); font-family: var(--font-mono); font-size: 8.5px; text-anchor: middle; }
-.rl-mark { fill: var(--label-ink); font-size: 36px; font-weight: 800; letter-spacing: -0.04em; text-anchor: middle; }
-.rl-sub { fill: var(--label-muted); font-family: var(--font-mono); font-size: 7px; text-anchor: middle; }
-.rl-guide { fill: none; stroke: var(--cat-red); stroke-width: 0.75; stroke-dasharray: 3 3; }

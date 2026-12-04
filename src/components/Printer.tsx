@@ -132,14 +132,14 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                     <ul className="printer__series">
                       {products.map((p) => (
                         <li key={p.id}>
-                          <RoundLabel product={p} clean={modes.data} designed={modes.design} guides={modes.design} />
+                          <RoundLabel product={p} clean={modes.data} designed={modes.design} />
                           <span>{p.printRun} шт</span>
                         </li>
                       ))}
                     </ul>
                   ) : (
                     <div className="printer__single">
-                      <RoundLabel product={products[0]} clean={modes.data} designed={modes.design} guides={modes.design} />
+                      <RoundLabel product={products[0]} clean={modes.data} designed={modes.design} />
                     </div>
                   )}
                   <p className="printer__note">

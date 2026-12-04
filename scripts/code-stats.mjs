@@ -10,7 +10,8 @@ const OUT = join(SRC, 'data', 'codeStats.json')
 /** Категория файла — по тому, что в нём лежит */
 function category(path) {
   const name = basename(path)
-  if (name === 'codeStats.json') return null
+  // Считаем только код: картинки (этикетки SVG) и сгенерированный JSON — не код
+  if (!/\.(css|tsx?)$/.test(name)) return null
   if (name === 'Logo.tsx') return 'logic' // вектор логотипа: одна строка, считаем вместе с логикой
   if (name.endsWith('.css')) return 'styles'
   if (basename(dirname(path)) === 'data') return 'content'
