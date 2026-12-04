@@ -6,6 +6,10 @@ interface Day {
   stages: string[]
 }
 
+/** Этапы дня одной фразой: «Первый; второй; третий.» */
+const sentence = (stages: string[]) =>
+  stages.map((s, i) => (i === 0 ? s : s[0].toLowerCase() + s.slice(1))).join('; ') + '.'
+
 /** Время по дням: высота плитки пропорциональна часам, цвет темнеет с нагрузкой */
 export function DayTiles({ days }: { days: Day[] }) {
   const max = Math.max(...days.map((d) => d.hours ?? 0))
@@ -32,15 +36,14 @@ export function DayTiles({ days }: { days: Day[] }) {
         })}
       </ol>
 
-      <div className="days__stages">
+      <dl className="days__log">
         {days.map((d) => (
-          <ul key={d.date} aria-label={`Этапы, ${d.date}`} data-date={d.date}>
-            {d.stages.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+          <div key={d.date}>
+            <dt>{d.date}</dt>
+            <dd>{sentence(d.stages)}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </div>
   )
 }

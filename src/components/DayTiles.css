@@ -4,14 +4,10 @@
   --cols: 4;
 }
 
-.days__tiles,
-.days__stages {
+.days__tiles {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: 10px;
-}
-
-.days__tiles {
   align-items: end;
   margin: 0;
   padding: 0;
@@ -69,23 +65,34 @@
   font-weight: 700;
 }
 
-.days__stages {
-  margin-top: 14px;
+/* Этапы по датам: строки как в таблице «Инструменты» */
+.days__log {
+  margin: var(--space-3) 0 0;
 }
 
-.days__stages ul {
+.days__log > div {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px var(--space-3);
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.days__log dt {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+.days__log dd {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 16px;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
-.days__stages li + li {
-  margin-top: 6px;
-}
-
-/* Телефон: плитки остаются рядом, этапы — списком по дням под ними */
+/* Телефон: плитки остаются рядом, дата этапов — над текстом */
 @media (max-width: 760px) {
   .days {
     --tile-min: 72px;
@@ -117,15 +124,7 @@
     font-size: 13px;
   }
 
-  .days__stages {
+  .days__log > div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .days__stages ul::before {
-    content: attr(data-date);
-    display: block;
-    margin-bottom: 4px;
-    font-weight: 700;
   }
 }

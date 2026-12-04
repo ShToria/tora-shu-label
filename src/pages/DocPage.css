@@ -227,8 +227,23 @@
   outline-offset: 3px;
 }
 
+/* Выноска: важная мысль или итог — полоса акцента слева, без рамки */
+.doc__callout {
+  margin-top: var(--space-4);
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--color-accent);
+}
+
 .doc__total {
-  margin: 32px 0 0;
-  font-size: 17px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.doc__total b {
+  display: block; /* цифра отдельной строкой, пояснение под ней */
+  font-size: 32px;
   font-weight: 800;
+  letter-spacing: -0.03em;
 }

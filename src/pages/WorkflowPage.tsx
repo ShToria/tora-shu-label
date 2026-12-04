@@ -45,8 +45,12 @@ export function WorkflowPage() {
       <section className="doc__section" aria-labelledby="wf-stages">
         <h2 id="wf-stages">Этапы и время</h2>
         <DayTiles days={DAYS} />
-        <p className="doc__total">{TOTAL}</p>
-        <p className="doc__note">{STAGES_NOTE}</p>
+        <div className="doc__callout">
+          <p className="doc__total">
+            <b>{TOTAL.value}</b> {TOTAL.text}
+          </p>
+          <p className="doc__note">{STAGES_NOTE}</p>
+        </div>
       </section>
 
       <section className="doc__section" aria-labelledby="wf-prompts">
