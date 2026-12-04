@@ -301,7 +301,7 @@
   display: flex;
   justify-content: center;
   width: min(100%, var(--device-w));
-  margin-top: calc(-1 * var(--base-h) - 4px); /* верх ленты прячется под зубчиками */
+  margin-top: calc(-1 * var(--base-h)); /* верх ленты — ровно у основания зубчиков */
   padding: 0 24px 40px;
   overflow: hidden;
 }
@@ -381,7 +381,7 @@
 }
 
 .warn__scroll:focus-visible {
-  outline: 2px solid var(--printer-print);
+  outline: 2px solid var(--coffee);
   outline-offset: 2px;
 }
 
@@ -390,7 +390,7 @@
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: 16px; /* вложенный радиус: экран 34 − отступ 18 */
   background: var(--warning-bg);
   color: var(--warning-ink);
 }
@@ -482,24 +482,25 @@
 }
 
 .warn__btn {
+  min-height: 44px;
   padding: 11px 18px;
-  border: 2px solid var(--printer-print);
+  border: 2px solid var(--coffee);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--printer-print);
+  color: var(--coffee);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .warn__btn--main {
-  background: var(--printer-print);
+  background: var(--coffee);
   color: var(--sophia);
 }
 
 .warn__btn:focus-visible {
-  outline: 3px solid var(--printer-print);
+  outline: 3px solid var(--coffee);
   outline-offset: 2px;
 }
 

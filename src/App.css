@@ -59,8 +59,8 @@
 .page-printer__why {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 2px solid var(--color-button);
   border-radius: var(--radius-pill);

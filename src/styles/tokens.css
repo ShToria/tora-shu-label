@@ -47,8 +47,9 @@
   --printer-key: var(--sophia);
   --printer-led-off: #cfc6a8;
   --printer-led-on: var(--gold-deep);
-  --printer-print: var(--coffee);
-  --printer-print-shadow: #120a04; /* темнее кнопки в обеих темах, иначе тень сливается с ней */
+  /* Кнопка «Печать»: жёлтый, как плашка варнинга; тень — тёмный жёлтый, чтобы кнопка не сливалась */
+  --printer-print: #ffb701;
+  --printer-print-shadow: #b98400;
   --printer-slot: var(--coffee);
 
   /* Бумага ленты и этикеток — всегда светлая, как настоящая */

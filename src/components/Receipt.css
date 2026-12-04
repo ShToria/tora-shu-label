@@ -1,0 +1,74 @@
+/* Чек: узкая моноширинная «кассовая» вёрстка — это сам предмет, а не интерфейс */
+.receipt {
+  width: 100%;
+  color: var(--coffee);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.receipt p {
+  margin: 0;
+}
+
+.receipt hr {
+  margin: 8px 0;
+  border: 0;
+  border-top: 1px dashed var(--label-muted);
+}
+
+.receipt__title {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.receipt__lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.receipt__lines li {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt__total {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.receipt__note {
+  color: var(--label-muted);
+}
+
+.receipt__author {
+  margin-top: 8px !important;
+}
+
+.receipt__contact a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.receipt__contact a:focus-visible {
+  outline: 2px solid var(--coffee);
+  outline-offset: 2px;
+}
+
+/* Заглушка штрихкода */
+.receipt__barcode {
+  height: 34px;
+  margin-top: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--coffee) 0 2px,
+    transparent 2px 4px,
+    var(--coffee) 4px 5px,
+    transparent 5px 8px,
+    var(--coffee) 8px 11px,
+    transparent 11px 13px
+  );
+}

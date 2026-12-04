@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
+import type { AnimationEvent } from 'react'
 import { WARNINGS } from '../data/warnings'
 import type { ModeKey, Modes, PrintJob, Product } from '../types'
+import { Receipt } from './Receipt'
 import { RoundLabel } from './RoundLabel'
 import './Printer.css'
 
@@ -17,10 +19,11 @@ interface Props {
 }
 
 /** Порядок как в реальной работе: данные → дизайн → автоматизация */
-const CONTROLS: { key: ModeKey; title: string; caption: string }[] = [
-  { key: 'data', title: 'Данные', caption: 'порядок в карточке: название, категория, характеристики' },
-  { key: 'design', title: 'Дизайн', caption: 'визуально понятно, приятно, хорошо читаемо и готово к печати' },
-  { key: 'auto', title: 'Автоматизация', caption: 'поставка и тираж на печать считаются автоматически' },
+/** label — подпись под кнопкой: \u00AD — мягкий перенос, дефис появится только если слово не влезает */
+const CONTROLS: { key: ModeKey; title: string; label: string; caption: string }[] = [
+  { key: 'data', title: 'Данные', label: 'Данные', caption: 'порядок в карточке: название, категория, характеристики' },
+  { key: 'design', title: 'Дизайн', label: 'Дизайн', caption: 'визуально понятно, приятно, хорошо читаемо и готово к печати' },
+  { key: 'auto', title: 'Автоматизация', label: 'Автома\u00ADтизация', caption: 'поставка и тираж на печать считаются автоматически' },
 ]
 
 function CheckIcon({ on }: { on: boolean }) {
@@ -34,7 +37,21 @@ function CheckIcon({ on }: { on: boolean }) {
 
 export function Printer({ modes, products, job, onToggle, onPrint, warning, onPrintAnyway, onGoBack }: Props) {
   const warningRef = useRef<HTMLDivElement>(null)
+  const receiptRef = useRef<HTMLDivElement>(null)
   const hasWarning = warning !== null && warning.length > 0
+  const jobComplete = job !== null && job.modes.data && job.modes.design && job.modes.auto
+
+  // Когда лента вышла, один раз мягко показываем чек, если его не видно. За лентой страницу не тянем.
+  const revealReceipt = (e: AnimationEvent<HTMLDivElement>) => {
+    if (e.animationName !== 'tape-feed' || !jobComplete) return
+    const el = receiptRef.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    if (r.bottom > window.innerHeight || r.top < 0) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      el.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+    }
+  }
 
   // Когда появляется предупреждение, переводим на него фокус, чтобы его услышал скринридер
   useEffect(() => {
@@ -146,7 +163,7 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
                   <span className="sr-only">{c.title}</span>
                 </button>
                 <p className="printer__caption">
-                  <b aria-hidden="true">{c.title}</b>
+                  <b aria-hidden="true">{c.label}</b>
                   <span id={`cap-${c.key}`}>{c.caption}</span>
                 </p>
               </div>
@@ -174,9 +191,11 @@ export function Printer({ modes, products, job, onToggle, onPrint, warning, onPr
       {/* Лента выходит из щели поверх нижней части корпуса */}
       <div className="printer__output" aria-live="polite">
         {job && (
-          <div className="printer__feed" key={job.id}>
+          <div className="printer__feed" key={job.id} onAnimationEnd={revealReceipt}>
             <div className="printer__paper">
               <span className="sr-only">Напечатано этикеток: {job.products.length}</span>
+              {/* Чек печатается последним, поэтому на ленте он ближе всех к щели — сразу под принтером */}
+              {jobComplete && <Receipt ref={receiptRef} />}
               {job.products.map((p) => (
                 <RoundLabel key={p.id} product={p} clean={job.modes.data} designed={job.modes.design} />
               ))}
