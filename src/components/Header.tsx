@@ -15,7 +15,8 @@ const LINKS: { route: Route; label: string }[] = [
 
 /*
   Шапка: логотип слева, вкладки по центру, звук и тема — отдельной капсулой справа.
-  На узких экранах, где все вкладки не помещаются, они складываются в меню за кнопкой-бургером.
+  На узких экранах, где все вкладки не помещаются, они складываются в меню за кнопкой-бургером,
+  бургер стоит слева от капсулы: капсула остаётся у края, как на компьютере.
 */
 export function Header({ route }: { route: Route }) {
   const [open, setOpen] = useState(false)
@@ -57,10 +58,6 @@ export function Header({ route }: { route: Route }) {
         </ul>
 
         <div className="header__end">
-          <div className="header__tools">
-            <SoundToggle />
-            <ThemeToggle />
-          </div>
           <button
             type="button"
             className="header__burger"
@@ -71,6 +68,10 @@ export function Header({ route }: { route: Route }) {
           >
             <span aria-hidden="true" />
           </button>
+          <div className="header__tools">
+            <SoundToggle />
+            <ThemeToggle />
+          </div>
         </div>
       </nav>
     </header>

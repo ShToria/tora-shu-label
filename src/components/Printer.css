@@ -300,12 +300,15 @@
    и обрезается по ширине ленты */
 .printer__tear {
   position: absolute;
-  bottom: 100%;
+  bottom: calc(100% - 3px); /* заходит на 3 px внутрь ленты: при масштабе 100–110 % не остаётся щели из-за округления */
   left: 9%;
   right: 9%;
   z-index: 4;
-  height: 7px;
-  background: conic-gradient(from 135deg at 50% 0, var(--paper-tear) 90deg, transparent 0) 0 0 / 9px 100% round;
+  height: 10px;
+  background:
+    conic-gradient(from 135deg at 50% 0, var(--paper-tear) 90deg, transparent 0) 0 0 / 9px 7px,
+    linear-gradient(var(--paper-tear), var(--paper-tear)) 0 100% / 100% 3px;
+  background-repeat: round no-repeat, no-repeat; /* зубья — по горизонтали, как у кромки */
   filter: drop-shadow(0 -1px 0 var(--printer-slot));
   clip-path: inset(-2px calc((100% - var(--tape-w)) / 2) 0);
 }
