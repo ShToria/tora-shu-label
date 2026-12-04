@@ -1,8 +1,9 @@
 import { forwardRef } from 'react'
+import barcode from '../assets/barcode.svg'
 import { RECEIPT } from '../data/receipt'
 import './Receipt.css'
 
-/** Чек на ленте. Штрихкод — заглушка, Виктория пришлёт свой рисунок */
+/** Чек на ленте. Штрихкод перерисован в вектор по картинке Виктории */
 export const Receipt = forwardRef<HTMLDivElement>(function Receipt(_, ref) {
   return (
     <div className="receipt" ref={ref}>
@@ -26,7 +27,7 @@ export const Receipt = forwardRef<HTMLDivElement>(function Receipt(_, ref) {
           {RECEIPT.telegram}
         </a>
       </p>
-      <div className="receipt__barcode" aria-hidden="true" />
+      <img className="receipt__barcode" src={barcode} alt="" aria-hidden="true" draggable={false} />
     </div>
   )
 })

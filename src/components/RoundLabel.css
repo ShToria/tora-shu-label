@@ -3,8 +3,12 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  /* Этикетка — картинка: не выделяется и не перетаскивается мышью */
+  object-fit: contain; /* этикетка всегда круглая, даже если блок вытянут */
+  /* Защита от простого копирования: этикетку нельзя выделить, перетащить,
+     сохранить через меню правой кнопки и долгим нажатием на телефоне */
   -webkit-user-select: none;
   user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
 }

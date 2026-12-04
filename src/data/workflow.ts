@@ -22,14 +22,16 @@ export const CONTEXT: string[] = [
 ]
 
 /** Чистое время работы по дням — моя оценка, без перерывов. hours: null — день ещё идёт */
-export const DAYS: { date: string; hours: number | null; stages: string[] }[] = [
+export const DAYS: { date: string; short: string; hours: number | null; stages: string[] }[] = [
   {
     date: '30 ноября',
+    short: '30.11',
     hours: 2,
     stages: ['Хэндаут и запрос, проверка вакансии на развод', 'Вопросы и план, первые концепции'],
   },
   {
     date: '2 декабря',
+    short: '2.12',
     hours: 3,
     stages: [
       'Концепция: ещё два захода, выбор «этикетки»',
@@ -39,6 +41,7 @@ export const DAYS: { date: string; hours: number | null; stages: string[] }[] = 
   },
   {
     date: '3 декабря',
+    short: '3.12',
     hours: 6,
     stages: [
       'Палитра, отдельные страницы, логотип',
@@ -50,13 +53,19 @@ export const DAYS: { date: string; hours: number | null; stages: string[] }[] = 
   },
   {
     date: '4 декабря',
-    hours: null,
-    stages: ['Доводка принтера: кромка и лента', 'Чек на ленте', 'Оформление AI Workflow и Стека'],
+    short: '4.12',
+    hours: 6,
+    stages: [
+      'Доводка принтера: кромка и лента',
+      'Чек на ленте',
+      'Оформление AI Workflow и Стека',
+      'Шрифтовая пара, звуки, шапка для телефона',
+    ],
   },
 ]
 
 /** Итог: крупная цифра и пояснение к ней */
-export const TOTAL = { value: '≈ 11 часов', text: 'за первые 3 дня, 4\u00A0декабря — в работе' }
+export const TOTAL = { value: '≈ 17 часов', text: 'за 4 дня работы' }
 
 export const STAGES_NOTE = 'Время примерное: чистая работа без перерывов, по моей оценке.'
 

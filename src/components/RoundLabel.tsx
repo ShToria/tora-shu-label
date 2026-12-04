@@ -2,7 +2,8 @@ import type { Product } from '../types'
 import './RoundLabel.css'
 
 /*
-  Этикетки нарисованы Викторией в векторе — по четыре варианта на каждый товар:
+  Этикетки нарисованы Викторией в векторе (SVG, текст в кривых) — чёткие на любом размере.
+  По четыре варианта на каждый товар:
   01 — без данных и без дизайна, 02 — данные в порядке, дизайна нет,
   03 — дизайн есть, данные нет, 04 — и данные, и дизайн.
 */
@@ -34,6 +35,7 @@ export function RoundLabel({ product, clean, designed }: Props) {
       height={240}
       draggable={false}
       decoding="async"
+      onContextMenu={(e) => e.preventDefault()}
     />
   )
 }

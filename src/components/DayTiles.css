@@ -47,6 +47,10 @@
   font-weight: 600;
 }
 
+.days__short {
+  display: none;
+}
+
 .days__hours {
   font-size: 44px;
   font-weight: 700;
@@ -111,7 +115,21 @@
   }
 
   .days__date {
-    font-size: 11px;
+    font-size: 12px;
+  }
+
+  /* На телефоне в плитке короткая дата: «30.11» вместо «30 ноября» */
+  .days__long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .days__short {
+    display: inline;
   }
 
   .days__hours {
