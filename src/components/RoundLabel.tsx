@@ -9,6 +9,18 @@ import './RoundLabel.css'
 */
 const FILES = import.meta.glob<string>('../assets/labels/*.svg', { eager: true, query: '?url', import: 'default' })
 
+// Все 16 этикеток подгружаются заранее, когда браузер свободен:
+// при переключении опций новая этикетка появляется сразу, без пустого места
+if (typeof window !== 'undefined') {
+  const preload = () =>
+    Object.values(FILES).forEach((url) => {
+      const img = new Image()
+      img.src = url
+    })
+  if ('requestIdleCallback' in window) requestIdleCallback(preload)
+  else setTimeout(preload, 1500)
+}
+
 function labelUrl(id: string, clean: boolean, designed: boolean) {
   const n = designed ? (clean ? '04' : '03') : clean ? '02' : '01'
   return FILES[`../assets/labels/${id}-${n}.svg`]
