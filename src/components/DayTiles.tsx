@@ -1,0 +1,46 @@
+import './DayTiles.css'
+
+interface Day {
+  date: string
+  hours: number | null
+  stages: string[]
+}
+
+/** Время по дням: высота плитки пропорциональна часам, цвет темнеет с нагрузкой */
+export function DayTiles({ days }: { days: Day[] }) {
+  const max = Math.max(...days.map((d) => d.hours ?? 0))
+
+  return (
+    <div className="days">
+      <ol className="days__tiles">
+        {days.map((d) => {
+          const load = d.hours === null ? 'now' : d.hours / max > 0.75 ? 'high' : d.hours / max > 0.4 ? 'mid' : 'low'
+          const height = d.hours === null ? undefined : `calc(var(--tile-min) + (var(--tile-max) - var(--tile-min)) * ${d.hours / max})`
+          return (
+            <li key={d.date} className={`days__tile days__tile--${load}`} style={{ height }}>
+              <span className="days__date">{d.date}</span>
+              {d.hours === null ? (
+                <b className="days__now">в работе</b>
+              ) : (
+                <b className="days__hours">
+                  ≈{d.hours}
+                  <small>ч</small>
+                </b>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+
+      <div className="days__stages">
+        {days.map((d) => (
+          <ul key={d.date} aria-label={`Этапы, ${d.date}`} data-date={d.date}>
+            {d.stages.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}

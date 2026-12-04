@@ -11,6 +11,8 @@ import {
   TOKENS,
   TOOLS,
 } from '../data/workflow'
+import { Accordion } from '../components/Accordion'
+import { DayTiles } from '../components/DayTiles'
 import './DocPage.css'
 
 export function WorkflowPage() {
@@ -42,44 +44,35 @@ export function WorkflowPage() {
 
       <section className="doc__section" aria-labelledby="wf-stages">
         <h2 id="wf-stages">Этапы и время</h2>
-        <ol className="doc__days">
-          {DAYS.map((d) => (
-            <li key={d.date}>
-              <p className="doc__day">
-                {d.date}
-                <span>{d.hours}</span>
-              </p>
-              <ul>
-                {d.stages.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <DayTiles days={DAYS} />
         <p className="doc__total">{TOTAL}</p>
         <p className="doc__note">{STAGES_NOTE}</p>
       </section>
 
       <section className="doc__section" aria-labelledby="wf-prompts">
         <h2 id="wf-prompts">Ключевые промпты</h2>
-        <div className="doc__quotes">
-          {PROMPTS.map((p) => (
-            <blockquote key={p}>{p}</blockquote>
-          ))}
-        </div>
+        <Accordion
+          items={PROMPTS.map((p, i) => ({
+            num: String(i + 1).padStart(2, '0'),
+            title: p.title,
+            body: <p>{p.text}</p>,
+          }))}
+        />
       </section>
 
       <section className="doc__section" aria-labelledby="wf-mistakes">
         <h2 id="wf-mistakes">Где AI ошибался и что я исправила</h2>
-        <ul className="doc__pairs">
-          {AI_MISTAKES.map((m) => (
-            <li key={m.wrong}>
-              <p className="doc__wrong">{m.wrong}</p>
-              <p className="doc__fix">{m.fix}</p>
-            </li>
-          ))}
-        </ul>
+        <Accordion
+          items={AI_MISTAKES.map((m) => ({
+            title: m.title,
+            body: (
+              <>
+                <p className="doc__wrong">{m.wrong}</p>
+                <p className="doc__fix">{m.fix}</p>
+              </>
+            ),
+          }))}
+        />
       </section>
 
       <section className="doc__section" aria-labelledby="wf-mine">

@@ -1,0 +1,95 @@
+.acc__item {
+  border-top: 1px solid var(--color-line);
+}
+
+.acc__item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.acc__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 18px 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.acc__head:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.acc__num {
+  flex: none;
+  width: 28px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.acc__title {
+  flex: 1;
+}
+
+/* Плюс, который превращается в минус */
+.acc__sign {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  align-self: center;
+}
+
+.acc__sign::before,
+.acc__sign::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+
+.acc__sign::after {
+  transform: rotate(90deg);
+}
+
+.acc__item.is-open .acc__sign::after {
+  transform: rotate(0deg);
+}
+
+.acc__panel {
+  padding: 0 32px 20px 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.acc__item--num .acc__panel {
+  padding-left: 44px;
+}
+
+.acc__panel > p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .acc__head {
+    font-size: 16px;
+  }
+
+  .acc__panel {
+    padding-right: 0;
+    font-size: 16px;
+  }
+}

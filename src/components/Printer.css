@@ -285,19 +285,6 @@
 
 /* Отрывная зубчатая кромка над стыком. round — целое число зубчиков, крайние не обрезаются.
    Кромка лежит поверх ленты: бумага выходит из-под зубчиков */
-/* Бумага в щели: полоска цвета бумаги под зубчиками, шириной с ленту.
-   Видна только между зубьями — у ленты получается зубчатый верхний край, точно по зубьям кромки */
-.printer__slot-paper {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  z-index: 2;
-  width: var(--tape-w);
-  height: 7px;
-  background: var(--paper);
-  transform: translateX(-50%);
-}
-
 .printer__slot {
   position: absolute;
   bottom: 100%;
@@ -308,6 +295,21 @@
   background: conic-gradient(from 135deg at 50% 0, var(--printer-slot) 90deg, transparent 0) 0 0 / 9px 100% round;
 }
 
+/* Зубчатый край ленты: те же зубья, что у кромки, но цвета бумаги и с тонкой тёмной обводкой.
+   Полоска совпадает с кромкой по положению и размеру — зубья ложатся точно друг на друга —
+   и обрезается по ширине ленты */
+.printer__tear {
+  position: absolute;
+  bottom: 100%;
+  left: 9%;
+  right: 9%;
+  z-index: 4;
+  height: 7px;
+  background: conic-gradient(from 135deg at 50% 0, var(--paper-tear) 90deg, transparent 0) 0 0 / 9px 100% round;
+  filter: drop-shadow(0 -1px 0 var(--printer-slot));
+  clip-path: inset(-2px calc((100% - var(--tape-w)) / 2) 0);
+}
+
 /* Лента: контейнер обрезает всё выше щели, бумага выезжает вниз поверх корпуса */
 .printer__output {
   position: relative;
@@ -316,7 +318,7 @@
   justify-content: center;
   width: min(100%, var(--device-w));
   min-height: calc(var(--base-h) + 40px); /* без ленты не залезает под корпус: футер не прилипает к принтеру */
-  margin-top: calc(-1 * var(--base-h)); /* лента начинается от линии стыка */
+  margin-top: calc(-1 * var(--base-h)); /* лента начинается от стыка; её зубчатый край рисует .printer__tear */
   padding: 0 24px 40px;
   overflow: hidden;
 }
@@ -333,7 +335,8 @@
   gap: 16px;
   width: var(--tape-w);
   padding: 26px 16px 22px;
-  background: var(--paper);
+  /* Тень от щели на верхнем крае: бумага выходит из-под зубчиков */
+  background: linear-gradient(var(--paper-tear) 0, var(--paper) 8px);
   box-shadow: 0 10px 18px -8px var(--paper-shadow);
   transform-origin: top center;
   animation: tape-sway 1.4s ease-in-out 1.9s both;
