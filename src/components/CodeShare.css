@@ -1,63 +1,81 @@
+/* Граф «Из чего состоит код»: плитки слева, расшифровка справа (на телефоне — под плитками) */
 .share {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
   margin: var(--space-3) 0 0;
 }
 
+/* Плитки по эскизу 3А: две колонки, высота плитки примерно по доле */
 .share__tiles {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(20, minmax(0, 1fr));
   gap: 8px;
-  height: 200px;
+  height: 460px;
 }
 
 .share__tile {
   display: flex;
-  flex: 0 0 150px; /* плитка «строк всего» — фиксированная */
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
-  padding: 14px 16px;
+  overflow: hidden;
+  padding: 16px;
   border-radius: 24px;
   color: var(--coffee);
 }
 
-/* Доли растут от своего количества строк, но не уже 104 px, чтобы влезла подпись */
-.share__tile--styles,
-.share__tile--components,
-.share__tile--content,
-.share__tile--logic {
-  flex-shrink: 1;
-  flex-basis: 104px;
-}
-
 .share__tile--styles {
-  background: var(--gold);
-}
-
-.share__tile--components {
-  background: #d9d79d;
-}
-
-.share__tile--content {
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.share__tile--logic {
-  border: 1.5px dashed var(--color-text);
-  color: var(--color-text);
-}
-
-.share__tile--total {
+  grid-area: 1 / 1 / 14 / 2;
   background: var(--coffee);
   color: var(--sophia);
 }
 
-[data-theme='dark'] .share__tile--total {
+.share__tile--components {
+  grid-area: 1 / 2 / 9 / 3;
+  background: var(--gold);
+}
+
+.share__tile--content {
+  grid-area: 9 / 2 / 16 / 3;
+  background: #d9d79d;
+}
+
+.share__tile--logic {
+  grid-area: 14 / 1 / 21 / 2;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.share__tile--total {
+  grid-area: 16 / 2 / 21 / 3;
+  background: var(--printer-print);
+}
+
+/* В тёмной теме кофейная плитка сливалась бы с фоном */
+[data-theme='dark'] .share__tile--styles {
   background: var(--sophia);
   color: var(--coffee);
 }
 
+.share__label {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.share__label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
 .share__pct {
-  font-size: 44px;
+  font-size: 52px;
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.04em;
@@ -65,54 +83,124 @@
 
 .share__pct small {
   margin-left: 2px;
-  font-size: 20px;
+  font-size: 22px;
   letter-spacing: 0;
 }
 
-.share__label {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
+.share__tile--logic .share__pct,
+.share__tile--total .share__pct {
+  font-size: 36px;
 }
 
+/* Расшифровка */
 .share__legend {
-  margin-top: var(--space-2);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.share__legend p {
   margin: 0;
 }
 
-.share__legend p + p {
-  margin-top: 4px;
+.share__legend > div {
+  padding: 12px 0;
+  border-top: 1px solid var(--color-line);
 }
 
-.share__how {
+.share__legend > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.share__legend dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.share__legend dt span {
+  margin-left: auto;
   color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Телефон: плитки в две колонки, стили — на всю ширину */
+.share__legend dd {
+  margin: 4px 0 0 20px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.share__dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.share__dot--styles {
+  background: var(--coffee);
+}
+
+[data-theme='dark'] .share__dot--styles {
+  background: var(--sophia);
+}
+
+.share__dot--components {
+  background: var(--gold);
+}
+
+.share__dot--content {
+  background: #d9d79d;
+}
+
+.share__dot--logic {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+/* Пометка, откуда цифры */
+.share__live {
+  margin: var(--space-3) 0 0;
+  padding: 16px 18px;
+  border: 1.5px dashed var(--color-text);
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.share__live b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.share__live code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
 @media (max-width: 760px) {
+  .share {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
   .share__tiles {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    height: auto;
+    height: 380px;
   }
 
   .share__tile {
-    min-height: 96px;
     padding: 12px 14px;
     border-radius: 20px;
   }
 
-  .share__tile--styles {
-    grid-column: 1 / -1;
-    min-height: 130px;
+  .share__pct {
+    font-size: 40px;
   }
 
-  .share__pct {
-    font-size: 34px;
+  .share__tile--logic .share__pct,
+  .share__tile--total .share__pct {
+    font-size: 30px;
   }
 }

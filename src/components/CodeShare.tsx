@@ -2,15 +2,15 @@ import stats from '../data/codeStats.json'
 import './CodeShare.css'
 
 const PARTS = [
-  { key: 'styles', label: 'Стили', note: 'CSS: принтер, лента и темы нарисованы стилями' },
-  { key: 'components', label: 'Компоненты', note: 'React: разметка и поведение' },
-  { key: 'content', label: 'Тексты и данные', note: 'товары, варнинги, страницы' },
-  { key: 'logic', label: 'Логика', note: 'типы, роутер, тема' },
+  { key: 'styles', label: 'Стили', sub: 'CSS, токены, темы', note: 'принтер, лента и темы нарисованы кодом, без картинок' },
+  { key: 'components', label: 'Компоненты', sub: 'React + TypeScript', note: 'разметка и поведение: кнопки, варнинг, печать' },
+  { key: 'content', label: 'Тексты и данные', sub: 'лавка, варнинг, чек', note: 'товары, предупреждения, страницы' },
+  { key: 'logic', label: 'Логика', sub: 'типы, страницы, тема', note: 'типы, адреса страниц, переключение темы' },
 ] as const
 
 const fmt = (n: number) => n.toLocaleString('ru-RU')
 
-/** Из чего состоит код: плитки, ширина которых пропорциональна доле строк */
+/** Из чего состоит код: плитки с долями строк, расшифровка и пометка, откуда цифры */
 export function CodeShare() {
   const { total, lines } = stats
   const pct = (n: number) => Math.round((n / total) * 100)
@@ -19,27 +19,42 @@ export function CodeShare() {
     <figure className="share">
       <div className="share__tiles">
         {PARTS.map((p) => (
-          <div key={p.key} className={`share__tile share__tile--${p.key}`} style={{ flexGrow: lines[p.key] }}>
+          <div key={p.key} className={`share__tile share__tile--${p.key}`}>
+            <span className="share__label">
+              {p.label}
+              <small>{p.sub}</small>
+            </span>
             <b className="share__pct">
               {pct(lines[p.key])}
               <small>%</small>
             </b>
-            <span className="share__label">{p.label}</span>
           </div>
         ))}
         <div className="share__tile share__tile--total">
+          <span className="share__label">строк кода всего</span>
           <b className="share__pct">{fmt(total)}</b>
-          <span className="share__label">строк всего</span>
         </div>
       </div>
 
-      <figcaption className="share__legend">
-        {PARTS.map((p) => (
-          <p key={p.key}>
-            <b>{p.label}</b> — {fmt(lines[p.key])} строк. {p.note}
-          </p>
-        ))}
-        <p className="share__how">Непустые строки в папке src. Скрипт пересчитывает их перед каждой сборкой.</p>
+      <figcaption className="share__side">
+        <dl className="share__legend">
+          {PARTS.map((p) => (
+            <div key={p.key}>
+              <dt>
+                <i className={`share__dot share__dot--${p.key}`} aria-hidden="true" />
+                {p.label}
+                <span>{fmt(lines[p.key])} строк</span>
+              </dt>
+              <dd>{p.note}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="share__live">
+          <b>Цифры живые</b>
+          Их не вписывали руками: скрипт <code>scripts/code-stats.mjs</code> пересчитывает непустые строки в{' '}
+          <code>src</code> перед каждой сборкой сайта. Поменялся код — поменялся и граф.
+        </p>
       </figcaption>
     </figure>
   )

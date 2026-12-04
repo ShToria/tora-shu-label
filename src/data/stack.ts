@@ -50,4 +50,9 @@ export const STACK: { layer: string; what: string; why: string }[] = [
     what: 'ESLint, TypeScript',
     why: 'линтер и типы после каждой правки',
   },
+  {
+    layer: 'Статистика кода',
+    what: 'свой скрипт scripts/code-stats.mjs',
+    why: 'перед каждой сборкой считает строки кода по видам, поэтому граф выше всегда совпадает с реальным кодом',
+  },
 ]

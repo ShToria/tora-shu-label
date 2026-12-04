@@ -31,6 +31,14 @@
   line-height: 1.55;
 }
 
+/* Переносы без «висячих» коротких слов в последней строке */
+.doc p,
+.doc li,
+.doc dd,
+.doc blockquote {
+  text-wrap: pretty;
+}
+
 .doc__text {
   margin: 0;
 }
@@ -63,6 +71,7 @@
 .doc__stack > div {
   display: grid;
   grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  align-items: baseline; /* первая строка названия и пояснения на одной линии */
   gap: 8px var(--space-3);
   padding: 14px 0;
   border-top: 1px solid var(--color-line);
@@ -72,6 +81,7 @@
 .doc__stack dt {
   font-size: 16px;
   font-weight: 700;
+  line-height: 1.55;
 }
 
 .doc__rows dd,
@@ -88,6 +98,23 @@
 .doc__stack b {
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.55;
+}
+
+/* Промпты: цитаты с полосой акцента */
+.doc__quotes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.doc__quotes blockquote {
+  margin: 0;
+  padding: 18px 20px;
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-surface);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 .doc__stack {
@@ -201,7 +228,7 @@
 }
 
 .doc__total {
-  margin: var(--space-2) 0 0;
+  margin: 32px 0 0;
   font-size: 17px;
   font-weight: 800;
 }

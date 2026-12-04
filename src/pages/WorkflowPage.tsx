@@ -51,13 +51,11 @@ export function WorkflowPage() {
 
       <section className="doc__section" aria-labelledby="wf-prompts">
         <h2 id="wf-prompts">Ключевые промпты</h2>
-        <Accordion
-          items={PROMPTS.map((p, i) => ({
-            num: String(i + 1).padStart(2, '0'),
-            title: p.title,
-            body: <p>{p.text}</p>,
-          }))}
-        />
+        <div className="doc__quotes">
+          {PROMPTS.map((p) => (
+            <blockquote key={p}>{p}</blockquote>
+          ))}
+        </div>
       </section>
 
       <section className="doc__section" aria-labelledby="wf-mistakes">
