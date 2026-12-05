@@ -9,13 +9,17 @@ import './RoundLabel.css'
 */
 const FILES = import.meta.glob<string>('../assets/labels/*.svg', { eager: true, query: '?url', import: 'default' })
 
-// Все 16 этикеток подгружаются заранее, когда браузер свободен:
-// при переключении опций новая этикетка появляется сразу, без пустого места
+// Все 16 этикеток подгружаются и отрисовываются заранее, когда браузер свободен:
+// при переключении опций новая этикетка появляется сразу, без пустого места.
+// Ссылки на картинки храним, чтобы браузер держал их в памяти и не запрашивал сервер снова
+const preloaded: HTMLImageElement[] = []
 if (typeof window !== 'undefined') {
   const preload = () =>
     Object.values(FILES).forEach((url) => {
       const img = new Image()
       img.src = url
+      img.decode().catch(() => {})
+      preloaded.push(img)
     })
   if ('requestIdleCallback' in window) requestIdleCallback(preload)
   else setTimeout(preload, 1500)
