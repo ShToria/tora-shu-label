@@ -27,7 +27,7 @@ export const DAYS: { date: string; short: string; hours: number | null; stages: 
     date: '30 ноября',
     short: '30.11',
     hours: 2,
-    stages: ['Хэндаут и запрос, проверка вакансии на развод', 'Вопросы и план, первые концепции'],
+    stages: ['Хэндаут и запрос', 'Вопросы и план, первые концепции'],
   },
   {
     date: '2 декабря',
